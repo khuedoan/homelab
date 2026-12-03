@@ -35,7 +35,7 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-62b2dfbb.js";
+            window.path_to_searchindex_js = "../searchindex-61d5202c.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-6532597d.js"></script>
@@ -183,7 +183,8 @@
                         <h1 id="deployment"><a class="header" href="#deployment">Deployment</a></h1>
 <p>First set up the <a href="../concepts/development-shell.html#load-the-environment">development shell</a> if you haven’t already.</p>
 <p>Deploy the lab:</p>
-<pre><code class="language-sh">just deploy production
+<pre><code class="language-sh">cd infra/production
+just deploy
 </code></pre>
 <p>Yes it’s that simple!</p>
 <p>It will take a while to download everything,

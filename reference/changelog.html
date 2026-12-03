@@ -35,7 +35,7 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-62b2dfbb.js";
+            window.path_to_searchindex_js = "../searchindex-61d5202c.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-6532597d.js"></script>
@@ -181,6 +181,97 @@
                 <div id="mdbook-content" class="content">
                     <main>
                         <h1 id="changelog"><a class="header" href="#changelog">Changelog</a></h1>
+<h2 id="v010"><a class="header" href="#v010">v0.1.0</a></h2>
+<p>Finally, a beta tag!</p>
+<p>I haven’t cut a tag in years. Compared to last time,
+this is basically a rewrite and will require a
+complete cluster rebuild.</p>
+<p>Notable changes:</p>
+<ul>
+<li>Replace Fedora with NixOS. We’re now all-in on Nix for the entire stack.</li>
+<li>Replace Ansible, Docker, Kickstart with
+<a href="https://github.com/khuedoan/nixie">Nixie</a>, a
+purpose-built tool for provisioning NixOS on bare
+metal</li>
+<li>Replace Make with Just</li>
+<li>Replace Terraform and glue scripts with OpenTofu and
+Terragrunt</li>
+<li>Bare metal and cloud infrastructure are now unified
+under the same <code>infra/</code>, with similar
+tooling (the trade-off is that external resources
+are no longer optional).</li>
+<li>Use a trunk-based structure for multiple
+environments (production and staging)</li>
+<li>Replace Terraform Cloud with Cloudflare R2 for state
+storage (you can use any S3-compatible storage)</li>
+<li>Use an external password manager to bootstrap
+provider secrets (<code>pass</code> by default)</li>
+<li>Remove the local dev cluster</li>
+<li>Nix is now required on the initial controller for
+better integration</li>
+<li>Expand monitoring and alerting, add ntfy for
+notifications</li>
+<li>Coordinate NixOS reboots with Kured</li>
+<li>Add Istio ambient mesh and enforce mTLS for
+applications</li>
+<li>Replace NGINX Ingress with Istio and Gateway API</li>
+<li>Add Kiali for network visualization</li>
+<li>Replace MetalLB with kube-vip</li>
+<li>Add Tailscale and WireGuard Portal, with SSO and
+self-service device setup in the portal</li>
+<li>Replace Dex with Kanidm for SSO</li>
+<li>Automate provisioning for Kanidm users, groups, and
+OAuth clients</li>
+<li>Replace Longhorn with Rook Ceph for distributed
+storage</li>
+<li>Add Velero for scheduled offsite backups to
+S3-compatible storage (Backblaze B2 by default)</li>
+<li>Add cluster recovery mode for use during restores</li>
+<li>Replace Vault with OpenBao</li>
+<li>Add namespace-scoped access to secrets</li>
+<li>Replace Gitea with Forgejo</li>
+<li>Replace Tekton with Forgejo Actions</li>
+<li>Add shared <code>linux</code> Forgejo runners with Nix support</li>
+<li>Replace Trow with Zot</li>
+<li>Move Renovate from a standalone Kubernetes CronJob
+to Forgejo Actions</li>
+<li>Federate Forgejo Actions with Zot so workflows can
+publish to their scoped paths</li>
+<li>Enforce the <code>app-template</code> chart in <code>apps/</code>, with
+platform guardrails for applications</li>
+<li>Add Actual Budget, Immich, PairDrop, Excalidraw,
+Hister, OpenSpeedTest</li>
+<li>Replace Hajimari with Glance. I don’t really need
+automated ingress discovery</li>
+<li>Replace Seafile with OpenCloud</li>
+<li>Remove Paperless, Jellyfin, and other media tools
+(at least for now)</li>
+<li>A more complete test suite for networking, storage,
+backup and restore, secret access, GitOps, and CI
+workflows that build, push, and run container images</li>
+<li>Add benchmarks for storage and K3s security</li>
+<li>More docs!</li>
+</ul>
+<p>Experiments I decided to remove:</p>
+<ul>
+<li>Homepage: I prefer Glance’s minimalism</li>
+<li>Ollama: my laptops are way more powerful than my
+homelab nodes and can run local models better</li>
+<li>Woodpecker: no workflow OIDC</li>
+<li>Harbor and Docker Registry: Zot is lightweight and
+has the features that I need (OIDC, UI, pull-through
+cache, etc.)</li>
+<li>Cilium + Hubble: Istio + Kiali is more portable, and
+I already run Istio in production</li>
+<li>ZeroTier: WireGuard Portal + Tailscale strike a
+better balance by offering good UX without lock-in</li>
+<li>Shared Kubernetes “global” Secret: I still need an
+API for dynamic secrets and access control. OpenBao
+is basically an open-source drop-in replacement for
+Vault</li>
+<li>VolSync: Velero makes it easier to build a “back
+everything up” experience</li>
+</ul>
 <h2 id="v008"><a class="header" href="#v008">v0.0.8</a></h2>
 <p>Notable changes:</p>
 <ul>
@@ -264,7 +355,7 @@
 <li>Switch to Rocky Linux</li>
 <li>Some optimization for bare metal provisioning</li>
 <li>Switch to k3s and combine Kubernetes cluster config in <code>./infra</code> layer to <code>./metal</code> layer (because k3s is also configured using Ansible)</li>
-<li>Split boostrap Helm charts in <code>./infra</code> layer to <code>./bootstrap</code> layer (with new ArgoCD pattern) and <code>./system</code> layer</li>
+<li>Split bootstrap Helm charts in <code>./infra</code> layer to <code>./bootstrap</code> layer (with new ArgoCD pattern) and <code>./system</code> layer</li>
 <li>Add <code>./platform</code> layer for some applications like Gitea, Tekton…</li>
 <li>User only need to provision <code>./metal</code> and <code>bootstrap</code> layer, the <code>./bootstrap</code> layer will deploy the remaining layers</li>
 <li>Provisioning time from empty disk to running services is significantly reduced (thanks to k3s and new bootstrap pattern)</li>

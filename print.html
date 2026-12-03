@@ -36,7 +36,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-62b2dfbb.js";
+            window.path_to_searchindex_js = "searchindex-61d5202c.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-6532597d.js"></script>
@@ -730,7 +730,8 @@ Continue with <a href="#deployment">deployment</a>.</p>
 <h1 id="deployment"><a class="header" href="#deployment">Deployment</a></h1>
 <p>First set up the <a href="#load-the-environment">development shell</a> if you haven’t already.</p>
 <p>Deploy the lab:</p>
-<pre><code class="language-sh">just deploy production
+<pre><code class="language-sh">cd infra/production
+just deploy
 </code></pre>
 <p>Yes it’s that simple!</p>
 <p>It will take a while to download everything,
@@ -951,7 +952,7 @@ up, take a look at the changes proposed by <a href="https://github.com/khuedoan/
   }
 }
 </code></pre>
-<p><code>just deploy production</code> writes these under OpenBao’s <code>secret</code> KV mount.</p>
+<p>Then run <code>just deploy</code> to sync them to OpenBao.</p>
 <h2 id="secret-injection"><a class="header" href="#secret-injection">Secret injection</a></h2>
 <p>Secrets use <code>&lt;namespace&gt;/&lt;name&gt;</code> paths, for example <code>forgejo/admin</code>.
 Applications can only read secrets for their own namespace.</p>
@@ -1122,7 +1123,7 @@ velero backup describe BACKUP_NAME --details
 <h2 id="restore-an-application"><a class="header" href="#restore-an-application">Restore an application</a></h2>
 <p>Pause the affected Argo CD Applications and their ApplicationSet, then stop the workloads.</p>
 <p>Start in read-only mode:</p>
-<pre><code class="language-sh">export TF_VAR_backup_read_only=true
+<pre><code class="language-sh">export TF_VAR_recovery_mode=true
 (cd "infra/$env/platform" &amp;&amp; terragrunt run apply)
 </code></pre>
 <p>Check that app reconciliation remains paused after applying the platform.</p>
@@ -1134,7 +1135,7 @@ velero restore describe RESTORE_NAME --details
 </code></pre>
 <p>Verify the restored data before resuming workloads and GitOps reconciliation.
 Then resume scheduled backups:</p>
-<pre><code class="language-sh">unset TF_VAR_backup_read_only
+<pre><code class="language-sh">unset TF_VAR_recovery_mode
 (cd "infra/$env/platform" &amp;&amp; terragrunt run apply)
 </code></pre>
 <div style="break-before: page; page-break-before: always;"></div>
@@ -1170,11 +1171,11 @@ git remote set-url --add --push origin git@github.com:khuedoan/homelab
  }
 </code></pre>
 <p>Install the OS and join the cluster:</p>
-<pre><code>just deploy production
+<pre><code>cd infra/production
+just deploy
 </code></pre>
 <p>Then verify the new node:</p>
-<pre><code class="language-sh">export KUBECONFIG="$PWD/infra/production/kubeconfig.yaml"
-kubectl get nodes
+<pre><code class="language-sh">kubectl --kubeconfig kubeconfig.yaml get nodes
 </code></pre>
 <p>That’s it!</p>
 <h2 id="remove-a-node"><a class="header" href="#remove-a-node">Remove a node</a></h2>
@@ -1202,7 +1203,7 @@ kubectl get nodes
 - "homelab-4": {"ip": "192.168.1.113", "mac_address": "02:00:00:00:00:04", "disk": "/dev/sda"}
  }
 </code></pre>
-<p>Reapply the environment with <code>just deploy production</code>.
+<p>Reapply the environment with <code>cd infra/production &amp;&amp; just deploy</code>.
 Don’t replace the initializer with a fresh server in an existing cluster.</p>
 <p>Optionally, after Ceph finishes recovering, clean up the removed node’s OSD records using the <a href="https://rook.io/docs/rook/latest/Storage-Configuration/Advanced/ceph-osd-mgmt/#remove-an-osd">Rook guide</a>.</p>
 <div style="break-before: page; page-break-before: always;"></div>
@@ -1248,11 +1249,6 @@ The website is generated using <a href="https://rust-lang.github.io/mdBook">mdBo
 </code></pre>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="pxe-boot-1"><a class="header" href="#pxe-boot-1">PXE boot</a></h1>
-<h2 id="pxe-server-logs"><a class="header" href="#pxe-server-logs">PXE server logs</a></h2>
-<p>View the Nixie output in the terminal running <code>just deploy production</code> (or staging).
-To retry metal provisioning:</p>
-<pre><code class="language-sh">just infra apply production --filter metal
-</code></pre>
 <h2 id="nodes-not-booting-from-the-network"><a class="header" href="#nodes-not-booting-from-the-network">Nodes not booting from the network</a></h2>
 <ul>
 <li>Plug a monitor and a keyboard to one of the bare metal node if possible to make the debugging process easier</li>
@@ -1395,7 +1391,7 @@ See <a href="#pxe-boot">PXE boot</a> for the installation flow.</p>
 <p><strong>Consequences</strong></p>
 <ul>
 <li>Single binary with native OS process instead of complex Ansible &amp; Docker Compose setup (&amp; its host networking baggage)</li>
-<li>It has much better integration to the OS, since it’s built specically for NixOS</li>
+<li>It has much better integration to the OS, since it’s built specifically for NixOS</li>
 <li>It’s much more reliable and testable (Nixie has a full test suite in QEMU)</li>
 <li>There’s much better visibility into the PXE boot process with tracing</li>
 <li>The PXE installer can be reused with other projects
@@ -1670,15 +1666,11 @@ Fedora has a good (enough) balance between stability and new features.</p>
 <tr><th>Command</th><th>Purpose</th></tr>
 </thead>
 <tbody>
-<tr><td><code>just deploy ENV</code></td><td>Deploy the lab and configure services</td></tr>
+<tr><td><code>cd infra/ENV &amp;&amp; just plan</code></td><td>Preview Terragrunt changes</td></tr>
+<tr><td><code>cd infra/ENV &amp;&amp; just deploy</code></td><td>Deploy the lab and configure services</td></tr>
 <tr><td><code>just user create ENV NAME "FULL NAME" EMAIL [GROUPS]</code></td><td>Create a user and print an enrollment link; optional groups are comma-separated</td></tr>
 <tr><td><code>just user reset ENV NAME</code></td><td>Print a credential reset link for an existing user</td></tr>
 <tr><td><code>just user groups ENV NAME GROUPS</code></td><td>Set access groups (<code>users</code> is implicit)</td></tr>
-<tr><td><code>just infra tfstate ENV</code></td><td>Create the state bucket</td></tr>
-<tr><td><code>just infra apply ENV</code></td><td>Apply infrastructure</td></tr>
-<tr><td><code>just infra secrets ENV</code></td><td>Copy OpenTofu secret outputs to OpenBao</td></tr>
-<tr><td><code>just infra sso ENV</code></td><td>Configure SSO and sync OAuth credentials</td></tr>
-<tr><td><code>just infra forgejo ENV</code></td><td>Configure Forgejo and push committed <code>HEAD</code></td></tr>
 <tr><td><code>just test</code></td><td>Run local checks</td></tr>
 <tr><td><code>just lint</code></td><td>Check Go and infrastructure code</td></tr>
 <tr><td><code>just fmt</code></td><td>Format code</td></tr>
@@ -1739,6 +1731,97 @@ Fedora has a good (enough) balance between stability and new features.</p>
 </div>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="changelog"><a class="header" href="#changelog">Changelog</a></h1>
+<h2 id="v010"><a class="header" href="#v010">v0.1.0</a></h2>
+<p>Finally, a beta tag!</p>
+<p>I haven’t cut a tag in years. Compared to last time,
+this is basically a rewrite and will require a
+complete cluster rebuild.</p>
+<p>Notable changes:</p>
+<ul>
+<li>Replace Fedora with NixOS. We’re now all-in on Nix for the entire stack.</li>
+<li>Replace Ansible, Docker, Kickstart with
+<a href="https://github.com/khuedoan/nixie">Nixie</a>, a
+purpose-built tool for provisioning NixOS on bare
+metal</li>
+<li>Replace Make with Just</li>
+<li>Replace Terraform and glue scripts with OpenTofu and
+Terragrunt</li>
+<li>Bare metal and cloud infrastructure are now unified
+under the same <code>infra/</code>, with similar
+tooling (the trade-off is that external resources
+are no longer optional).</li>
+<li>Use a trunk-based structure for multiple
+environments (production and staging)</li>
+<li>Replace Terraform Cloud with Cloudflare R2 for state
+storage (you can use any S3-compatible storage)</li>
+<li>Use an external password manager to bootstrap
+provider secrets (<code>pass</code> by default)</li>
+<li>Remove the local dev cluster</li>
+<li>Nix is now required on the initial controller for
+better integration</li>
+<li>Expand monitoring and alerting, add ntfy for
+notifications</li>
+<li>Coordinate NixOS reboots with Kured</li>
+<li>Add Istio ambient mesh and enforce mTLS for
+applications</li>
+<li>Replace NGINX Ingress with Istio and Gateway API</li>
+<li>Add Kiali for network visualization</li>
+<li>Replace MetalLB with kube-vip</li>
+<li>Add Tailscale and WireGuard Portal, with SSO and
+self-service device setup in the portal</li>
+<li>Replace Dex with Kanidm for SSO</li>
+<li>Automate provisioning for Kanidm users, groups, and
+OAuth clients</li>
+<li>Replace Longhorn with Rook Ceph for distributed
+storage</li>
+<li>Add Velero for scheduled offsite backups to
+S3-compatible storage (Backblaze B2 by default)</li>
+<li>Add cluster recovery mode for use during restores</li>
+<li>Replace Vault with OpenBao</li>
+<li>Add namespace-scoped access to secrets</li>
+<li>Replace Gitea with Forgejo</li>
+<li>Replace Tekton with Forgejo Actions</li>
+<li>Add shared <code>linux</code> Forgejo runners with Nix support</li>
+<li>Replace Trow with Zot</li>
+<li>Move Renovate from a standalone Kubernetes CronJob
+to Forgejo Actions</li>
+<li>Federate Forgejo Actions with Zot so workflows can
+publish to their scoped paths</li>
+<li>Enforce the <code>app-template</code> chart in <code>apps/</code>, with
+platform guardrails for applications</li>
+<li>Add Actual Budget, Immich, PairDrop, Excalidraw,
+Hister, OpenSpeedTest</li>
+<li>Replace Hajimari with Glance. I don’t really need
+automated ingress discovery</li>
+<li>Replace Seafile with OpenCloud</li>
+<li>Remove Paperless, Jellyfin, and other media tools
+(at least for now)</li>
+<li>A more complete test suite for networking, storage,
+backup and restore, secret access, GitOps, and CI
+workflows that build, push, and run container images</li>
+<li>Add benchmarks for storage and K3s security</li>
+<li>More docs!</li>
+</ul>
+<p>Experiments I decided to remove:</p>
+<ul>
+<li>Homepage: I prefer Glance’s minimalism</li>
+<li>Ollama: my laptops are way more powerful than my
+homelab nodes and can run local models better</li>
+<li>Woodpecker: no workflow OIDC</li>
+<li>Harbor and Docker Registry: Zot is lightweight and
+has the features that I need (OIDC, UI, pull-through
+cache, etc.)</li>
+<li>Cilium + Hubble: Istio + Kiali is more portable, and
+I already run Istio in production</li>
+<li>ZeroTier: WireGuard Portal + Tailscale strike a
+better balance by offering good UX without lock-in</li>
+<li>Shared Kubernetes “global” Secret: I still need an
+API for dynamic secrets and access control. OpenBao
+is basically an open-source drop-in replacement for
+Vault</li>
+<li>VolSync: Velero makes it easier to build a “back
+everything up” experience</li>
+</ul>
 <h2 id="v008"><a class="header" href="#v008">v0.0.8</a></h2>
 <p>Notable changes:</p>
 <ul>
@@ -1822,7 +1905,7 @@ Fedora has a good (enough) balance between stability and new features.</p>
 <li>Switch to Rocky Linux</li>
 <li>Some optimization for bare metal provisioning</li>
 <li>Switch to k3s and combine Kubernetes cluster config in <code>./infra</code> layer to <code>./metal</code> layer (because k3s is also configured using Ansible)</li>
-<li>Split boostrap Helm charts in <code>./infra</code> layer to <code>./bootstrap</code> layer (with new ArgoCD pattern) and <code>./system</code> layer</li>
+<li>Split bootstrap Helm charts in <code>./infra</code> layer to <code>./bootstrap</code> layer (with new ArgoCD pattern) and <code>./system</code> layer</li>
 <li>Add <code>./platform</code> layer for some applications like Gitea, Tekton…</li>
 <li>User only need to provision <code>./metal</code> and <code>bootstrap</code> layer, the <code>./bootstrap</code> layer will deploy the remaining layers</li>
 <li>Provisioning time from empty disk to running services is significantly reduced (thanks to k3s and new bootstrap pattern)</li>

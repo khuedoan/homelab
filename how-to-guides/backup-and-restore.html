@@ -35,7 +35,7 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-62b2dfbb.js";
+            window.path_to_searchindex_js = "../searchindex-61d5202c.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-6532597d.js"></script>
@@ -196,7 +196,7 @@ velero backup describe BACKUP_NAME --details
 <h2 id="restore-an-application"><a class="header" href="#restore-an-application">Restore an application</a></h2>
 <p>Pause the affected Argo CD Applications and their ApplicationSet, then stop the workloads.</p>
 <p>Start in read-only mode:</p>
-<pre><code class="language-sh">export TF_VAR_backup_read_only=true
+<pre><code class="language-sh">export TF_VAR_recovery_mode=true
 (cd "infra/$env/platform" &amp;&amp; terragrunt run apply)
 </code></pre>
 <p>Check that app reconciliation remains paused after applying the platform.</p>
@@ -208,7 +208,7 @@ velero restore describe RESTORE_NAME --details
 </code></pre>
 <p>Verify the restored data before resuming workloads and GitOps reconciliation.
 Then resume scheduled backups:</p>
-<pre><code class="language-sh">unset TF_VAR_backup_read_only
+<pre><code class="language-sh">unset TF_VAR_recovery_mode
 (cd "infra/$env/platform" &amp;&amp; terragrunt run apply)
 </code></pre>
 

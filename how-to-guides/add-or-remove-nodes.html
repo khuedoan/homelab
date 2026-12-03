@@ -35,7 +35,7 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-62b2dfbb.js";
+            window.path_to_searchindex_js = "../searchindex-61d5202c.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-6532597d.js"></script>
@@ -196,11 +196,11 @@
  }
 </code></pre>
 <p>Install the OS and join the cluster:</p>
-<pre><code>just deploy production
+<pre><code>cd infra/production
+just deploy
 </code></pre>
 <p>Then verify the new node:</p>
-<pre><code class="language-sh">export KUBECONFIG="$PWD/infra/production/kubeconfig.yaml"
-kubectl get nodes
+<pre><code class="language-sh">kubectl --kubeconfig kubeconfig.yaml get nodes
 </code></pre>
 <p>That’s it!</p>
 <h2 id="remove-a-node"><a class="header" href="#remove-a-node">Remove a node</a></h2>
@@ -228,7 +228,7 @@ kubectl get nodes
 - "homelab-4": {"ip": "192.168.1.113", "mac_address": "02:00:00:00:00:04", "disk": "/dev/sda"}
  }
 </code></pre>
-<p>Reapply the environment with <code>just deploy production</code>.
+<p>Reapply the environment with <code>cd infra/production &amp;&amp; just deploy</code>.
 Don’t replace the initializer with a fresh server in an existing cluster.</p>
 <p>Optionally, after Ceph finishes recovering, clean up the removed node’s OSD records using the <a href="https://rook.io/docs/rook/latest/Storage-Configuration/Advanced/ceph-osd-mgmt/#remove-an-osd">Rook guide</a>.</p>
 
