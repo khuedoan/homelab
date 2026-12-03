@@ -1,8 +1,3 @@
-set positional-arguments
-set shell := ["sh", "-eua", "-c"]
-
-deploy target: (tfstate target) (apply target) (secrets target) (sso target) (forgejo target)
-
 lint:
     terragrunt hcl fmt --check
     tofu fmt -check -recursive .
@@ -12,20 +7,21 @@ fmt:
     tofu fmt -recursive .
     just --fmt
 
-@tfstate target:
-    direnv exec "$1" python3 src/scripts/tfstate.py "$1"
+[no-cd]
+[script("direnv", "exec", ".", "sh", "-eu")]
+plan:
+    test "${KUBECONFIG:-}" = "$PWD/kubeconfig.yaml"
 
-@apply target *arguments:
+    terragrunt run --all --non-interactive -- plan
+
+[no-cd]
+[script("direnv", "exec", ".", "sh", "-eu")]
+deploy:
+    test "${KUBECONFIG:-}" = "$PWD/kubeconfig.yaml"
+
+    python3 ../src/scripts/tfstate.py "${PWD##*/}"
     sudo -v -p '[sudo] Password for Nixie to bind privileged PXE boot ports: '
-    cd "$1"; \
-        shift; \
-        exec direnv exec . terragrunt run --all --non-interactive "$@" -- apply
-
-@secrets target:
-    direnv exec "$1" python3 src/scripts/sync_secrets.py "$1"
-
-@sso target:
-    direnv exec "$1" python3 src/scripts/sso.py "$1"
-
-@forgejo target:
-    direnv exec "$1" python3 src/scripts/forgejo.py "$1"
+    terragrunt run --all --non-interactive -- apply
+    python3 ../src/scripts/sync_secrets.py .
+    python3 ../src/scripts/sso.py .
+    python3 ../src/scripts/forgejo.py .

@@ -5,7 +5,8 @@ First set up the [development shell](../concepts/development-shell.md#load-the-e
 Deploy the lab:
 
 ```sh
-just deploy production
+cd infra/production
+just deploy
 ```
 
 Yes it's that simple!

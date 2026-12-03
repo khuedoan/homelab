@@ -39,7 +39,7 @@ output "secrets" {
 }
 ```
 
-`just deploy production` writes these under OpenBao's `secret` KV mount.
+Then run `just deploy` to sync them to OpenBao.
 
 ## Secret injection
 

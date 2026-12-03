@@ -1,14 +1,5 @@
 # PXE boot
 
-## PXE server logs
-
-View the Nixie output in the terminal running `just deploy production` (or staging).
-To retry metal provisioning:
-
-```sh
-just infra apply production --filter metal
-```
-
 ## Nodes not booting from the network
 
 - Plug a monitor and a keyboard to one of the bare metal node if possible to make the debugging process easier

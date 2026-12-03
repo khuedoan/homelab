@@ -22,14 +22,14 @@ Add its details to the inventory:
 Install the OS and join the cluster:
 
 ```
-just deploy production
+cd infra/production
+just deploy
 ```
 
 Then verify the new node:
 
 ```sh
-export KUBECONFIG="$PWD/infra/production/kubeconfig.yaml"
-kubectl get nodes
+kubectl --kubeconfig kubeconfig.yaml get nodes
 ```
 
 That's it!
@@ -75,7 +75,7 @@ Remove it from the inventory:
  }
 ```
 
-Reapply the environment with `just deploy production`.
+Reapply the environment with `cd infra/production && just deploy`.
 Don't replace the initializer with a fresh server in an existing cluster.
 
 Optionally, after Ceph finishes recovering, clean up the removed node's OSD records using the [Rook guide](https://rook.io/docs/rook/latest/Storage-Configuration/Advanced/ceph-osd-mgmt/#remove-an-osd).

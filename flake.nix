@@ -16,7 +16,7 @@
       system = "x86_64-linux";
 
       pkgs = nixpkgs.legacyPackages.${system};
-      inherit (nixpkgs-unstable.legacyPackages.${system}) mdbook mdbook-mermaid;
+      inherit (nixpkgs-unstable.legacyPackages.${system}) just mdbook mdbook-mermaid;
     in
     {
       formatter.${system} = pkgs.nixfmt-tree;

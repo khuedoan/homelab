@@ -4,8 +4,6 @@ default:
 mod test "tests/justfile"
 mod infra "infra/justfile"
 
-deploy target: (infra::deploy target)
-
 [positional-arguments]
 @user action target username *arguments:
     cd infra && python3 src/scripts/user.py "$@"
