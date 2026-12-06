@@ -30,7 +30,7 @@ resource "kubernetes_manifest" "forgejo_runners" {
                     image = {
                       # TODO switch to nix flake when we have nix cache
                       repository = "nixery.dev/shell/git/go/gcc/just/golangci-lint/terragrunt/opentofu/python3/nodejs/forgejo-runner/dumb-init/nix"
-                      tag        = "latest@sha256:caca8c757c0a5246d28987350f1142592166d6d4d4395d8565fb11cc49aaf05c"
+                      tag        = "latest"
                     }
                     command = ["/bin/dumb-init", "--"]
                     args = [
