@@ -13,5 +13,9 @@ inputs = {
       type    = "CNAME"
       content = "khuedoan.github.io"
     }
+    "_github-pages-challenge-khuedoan.homelab" = {
+      type    = "TXT"
+      content = "f97585199cca12bec8e1838177274b"
+    }
   }
 }
