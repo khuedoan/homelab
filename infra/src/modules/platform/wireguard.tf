@@ -58,9 +58,15 @@ resource "kubernetes_manifest" "wireguard" {
               kind       = "HTTPRoute"
               metadata   = { name = "wireguard" }
               spec = {
-                parentRefs = [{ name = "gateway", namespace = "istio-system", sectionName = "https" }]
-                hostnames  = ["vpn.${var.domain}"]
-                rules      = [{ backendRefs = [{ name = "wireguard", port = 8888 }] }]
+                parentRefs = [
+                  {
+                    name        = "gateway"
+                    namespace   = "istio-system"
+                    sectionName = "https"
+                  },
+                ]
+                hostnames = ["vpn.${var.domain}"]
+                rules     = [{ backendRefs = [{ name = "wireguard", port = 8888 }] }]
               }
             }]
             config = {

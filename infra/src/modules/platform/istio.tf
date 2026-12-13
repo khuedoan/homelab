@@ -50,10 +50,13 @@ resource "kubernetes_manifest" "istio" {
       destination = { name = "in-cluster", namespace = "istio-system" }
       ignoreDifferences = concat(local.ignore_differences, [
         for name in ["istio-validator-istio-system", "istiod-default-validator"] : {
-          group             = "admissionregistration.k8s.io"
-          kind              = "ValidatingWebhookConfiguration"
-          name              = name
-          jqPathExpressions = [".webhooks[].failurePolicy", ".webhooks[].clientConfig.caBundle"]
+          group = "admissionregistration.k8s.io"
+          kind  = "ValidatingWebhookConfiguration"
+          name  = name
+          jqPathExpressions = [
+            ".webhooks[].failurePolicy",
+            ".webhooks[].clientConfig.caBundle",
+          ]
         }
       ])
       syncPolicy = merge(local.sync_policy, {
@@ -135,19 +138,25 @@ resource "kubernetes_manifest" "istio_resources" {
                   }
                   spec = {
                     gatewayClassName = "istio"
-                    listeners = [{
-                      name          = "http"
-                      port          = 80
-                      protocol      = "HTTP"
-                      allowedRoutes = { namespaces = { from = "All" } }
-                      }, {
-                      name          = "https"
-                      hostname      = "*.${var.domain}"
-                      port          = 443
-                      protocol      = "HTTPS"
-                      tls           = { mode = "Terminate", certificateRefs = [{ name = "wildcard-tls" }] }
-                      allowedRoutes = { namespaces = { from = "All" } }
-                    }]
+                    listeners = [
+                      {
+                        name          = "http"
+                        port          = 80
+                        protocol      = "HTTP"
+                        allowedRoutes = { namespaces = { from = "All" } }
+                      },
+                      {
+                        name     = "https"
+                        hostname = "*.${var.domain}"
+                        port     = 443
+                        protocol = "HTTPS"
+                        tls = {
+                          mode            = "Terminate"
+                          certificateRefs = [{ name = "wildcard-tls" }]
+                        }
+                        allowedRoutes = { namespaces = { from = "All" } }
+                      },
+                    ]
                   }
                 }
               }
@@ -162,15 +171,22 @@ resource "kubernetes_manifest" "istio_resources" {
                   }
                   spec = {
                     gatewayClassName = "istio"
-                    infrastructure   = { parametersRef = { group = "", kind = "ConfigMap", name = "public-gateway" } }
-                    listeners = [{
-                      name          = "https"
-                      hostname      = "*.${var.domain}"
-                      port          = 443
-                      protocol      = "HTTPS"
-                      tls           = { mode = "Terminate", certificateRefs = [{ name = "wildcard-tls" }] }
-                      allowedRoutes = { namespaces = { from = "All" } }
-                    }]
+                    infrastructure = {
+                      parametersRef = { group = "", kind = "ConfigMap", name = "public-gateway" }
+                    }
+                    listeners = [
+                      {
+                        name     = "https"
+                        hostname = "*.${var.domain}"
+                        port     = 443
+                        protocol = "HTTPS"
+                        tls = {
+                          mode            = "Terminate"
+                          certificateRefs = [{ name = "wildcard-tls" }]
+                        }
+                        allowedRoutes = { namespaces = { from = "All" } }
+                      },
+                    ]
                   }
                 }
               }

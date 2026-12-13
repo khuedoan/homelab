@@ -45,7 +45,12 @@ _cluster-tests suite env labels focus:
             "--junit-report=junit.xml", f"./{suite}", "--",
             f"-test.run=^{entry}$",
         ],
-        env=os.environ | {"E2E": "1", "BENCHMARKS": "1", "TEST_ENV": environment, "KUBECONFIG": str(Path("../infra", environment, "kubeconfig.yaml").resolve())},
+        env=os.environ | {
+            "E2E": "1",
+            "BENCHMARKS": "1",
+            "TEST_ENV": environment,
+            "KUBECONFIG": str(Path("../infra", environment, "kubeconfig.yaml").resolve()),
+        },
         check=True,
     )
 

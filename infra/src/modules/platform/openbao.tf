@@ -92,8 +92,16 @@ resource "kubernetes_manifest" "openbao_resources" {
                   forceRename = "openbao"
                   type        = "Role"
                   rules = [
-                    { apiGroups = [""], resources = ["secrets"], verbs = ["get", "create", "update", "patch"] },
-                    { apiGroups = [""], resources = ["pods"], verbs = ["get", "update", "patch"] },
+                    {
+                      apiGroups = [""]
+                      resources = ["secrets"]
+                      verbs     = ["get", "create", "update", "patch"]
+                    },
+                    {
+                      apiGroups = [""]
+                      resources = ["pods"]
+                      verbs     = ["get", "update", "patch"]
+                    },
                   ]
                 }
               }
@@ -101,14 +109,34 @@ resource "kubernetes_manifest" "openbao_resources" {
                 main = {
                   forceRename = "openbao"
                   type        = "RoleBinding"
-                  roleRef     = { apiGroup = "rbac.authorization.k8s.io", kind = "Role", name = "openbao" }
-                  subjects    = [{ kind = "ServiceAccount", name = "openbao", namespace = "openbao" }]
+                  roleRef = {
+                    apiGroup = "rbac.authorization.k8s.io"
+                    kind     = "Role"
+                    name     = "openbao"
+                  }
+                  subjects = [
+                    {
+                      kind      = "ServiceAccount"
+                      name      = "openbao"
+                      namespace = "openbao"
+                    },
+                  ]
                 }
                 auth-delegator = {
                   forceRename = "openbao-auth-delegator"
                   type        = "ClusterRoleBinding"
-                  roleRef     = { apiGroup = "rbac.authorization.k8s.io", kind = "ClusterRole", name = "system:auth-delegator" }
-                  subjects    = [{ kind = "ServiceAccount", name = "openbao", namespace = "openbao" }]
+                  roleRef = {
+                    apiGroup = "rbac.authorization.k8s.io"
+                    kind     = "ClusterRole"
+                    name     = "system:auth-delegator"
+                  }
+                  subjects = [
+                    {
+                      kind      = "ServiceAccount"
+                      name      = "openbao"
+                      namespace = "openbao"
+                    },
+                  ]
                 }
               }
             }
@@ -142,7 +170,12 @@ resource "kubernetes_manifest" "openbao_resources" {
                     configPath      = "/openbao/config"
                     serviceAccount  = "openbao"
                     statsdDisabled  = true
-                    unsealConfig    = { kubernetes = { secretNamespace = "openbao", secretName = "openbao-unseal" } }
+                    unsealConfig = {
+                      kubernetes = {
+                        secretNamespace = "openbao"
+                        secretName      = "openbao-unseal"
+                      }
+                    }
                     config = {
                       api_addr      = "http://openbao.openbao.svc.cluster.local:8200"
                       cluster_addr  = "https://openbao.openbao.svc.cluster.local:8201"
@@ -153,7 +186,12 @@ resource "kubernetes_manifest" "openbao_resources" {
                       ui       = true
                     }
                     volumeMounts = [{ name = "data", mountPath = "/openbao/data" }]
-                    volumes      = [{ name = "data", persistentVolumeClaim = { claimName = "openbao-data" } }]
+                    volumes = [
+                      {
+                        name                  = "data"
+                        persistentVolumeClaim = { claimName = "openbao-data" }
+                      },
+                    ]
                     externalConfig = {
                       auth = [{
                         type   = "kubernetes"
@@ -217,9 +255,15 @@ resource "kubernetes_manifest" "openbao_resources" {
                     annotations = { "argocd.argoproj.io/sync-wave" = "2" }
                   }
                   spec = {
-                    parentRefs = [{ name = "gateway", namespace = "istio-system", sectionName = "https" }]
-                    hostnames  = ["openbao.${var.domain}"]
-                    rules      = [{ backendRefs = [{ name = "openbao", port = 8200 }] }]
+                    parentRefs = [
+                      {
+                        name        = "gateway"
+                        namespace   = "istio-system"
+                        sectionName = "https"
+                      },
+                    ]
+                    hostnames = ["openbao.${var.domain}"]
+                    rules     = [{ backendRefs = [{ name = "openbao", port = 8200 }] }]
                   }
                 }
               }

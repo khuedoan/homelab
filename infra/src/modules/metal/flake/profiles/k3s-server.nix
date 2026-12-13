@@ -8,14 +8,16 @@
 }:
 
 {
-  # TODO revisit THP after HA testing
-  boot.kernelParams = [ "transparent_hugepage=never" ];
+  boot = {
+    # TODO revisit THP after HA testing
+    kernelParams = [ "transparent_hugepage=never" ];
 
-  # k3s requires these to route traffic between pods and services.
-  boot.kernelModules = [ "br_netfilter" ];
-  boot.kernel.sysctl = {
-    "net.ipv4.ip_forward" = 1;
-    "net.bridge.bridge-nf-call-iptables" = 1;
+    # k3s requires these to route traffic between pods and services.
+    kernelModules = [ "br_netfilter" ];
+    kernel.sysctl = {
+      "net.ipv4.ip_forward" = 1;
+      "net.bridge.bridge-nf-call-iptables" = 1;
+    };
   };
 
   networking.firewall = {

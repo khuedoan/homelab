@@ -255,7 +255,12 @@ def setup(domain, bao, repository, target, kubeconfig):
             name="Renovate",
             workflow_ref=".forgejo/workflows/renovate.yaml@refs/heads/master",
             events=("schedule", "workflow_dispatch"),
-            scopes=("write:repository", "write:issue", "read:user", "read:organization"),
+            scopes=(
+                "write:repository",
+                "write:issue",
+                "read:user",
+                "read:organization",
+            ),
         )
 
         request(

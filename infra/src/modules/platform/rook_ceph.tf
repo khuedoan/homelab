@@ -208,10 +208,17 @@ resource "kubernetes_manifest" "rook_ceph" {
                   priorityClassName = "system-cluster-critical"
                   placement = {
                     podAntiAffinity = {
-                      requiredDuringSchedulingIgnoredDuringExecution = [{
-                        labelSelector = { matchLabels = { app = "rook-ceph-mds", rook_file_system = "standard-rwx" } }
-                        topologyKey   = "kubernetes.io/hostname"
-                      }]
+                      requiredDuringSchedulingIgnoredDuringExecution = [
+                        {
+                          labelSelector = {
+                            matchLabels = {
+                              app              = "rook-ceph-mds"
+                              rook_file_system = "standard-rwx"
+                            }
+                          }
+                          topologyKey = "kubernetes.io/hostname"
+                        },
+                      ]
                     }
                   }
                   resources = {

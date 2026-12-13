@@ -40,7 +40,10 @@ resource "kubernetes_manifest" "forgejo" {
                   ENABLE_INTERNAL_SIGNIN           = false
                   ALLOW_ONLY_EXTERNAL_REGISTRATION = true
                 }
-                oauth2_client = { ENABLE_AUTO_REGISTRATION = true, USERNAME = "preferred_username" }
+                oauth2_client = {
+                  ENABLE_AUTO_REGISTRATION = true
+                  USERNAME                 = "preferred_username"
+                }
                 repository = {
                   ENABLE_PUSH_CREATE_ORG = true
                   DEFAULT_BRANCH         = "master"

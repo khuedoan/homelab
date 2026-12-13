@@ -39,19 +39,38 @@ resource "kubernetes_manifest" "ntfy" {
                       limits   = { memory = "128Mi" }
                     }
                     probes = {
-                      liveness  = { enabled = true, custom = true, spec = { httpGet = { path = "/v1/health", port = 80 } } }
-                      readiness = { enabled = true, custom = true, spec = { httpGet = { path = "/v1/health", port = 80 } } }
+                      liveness = {
+                        enabled = true
+                        custom  = true
+                        spec    = { httpGet = { path = "/v1/health", port = 80 } }
+                      }
+                      readiness = {
+                        enabled = true
+                        custom  = true
+                        spec    = { httpGet = { path = "/v1/health", port = 80 } }
+                      }
                     }
                   }
                 }
               }
             }
-            service = { main = { controller = "main", ports = { http = { port = 80 } } } }
+            service = {
+              main = {
+                controller = "main"
+                ports      = { http = { port = 80 } }
+              }
+            }
             route = {
               main = {
-                parentRefs = [{ name = "gateway", namespace = "istio-system", sectionName = "https" }]
-                hostnames  = ["ntfy.${var.domain}"]
-                rules      = [{ backendRefs = [{ identifier = "main", port = 80 }] }]
+                parentRefs = [
+                  {
+                    name        = "gateway"
+                    namespace   = "istio-system"
+                    sectionName = "https"
+                  },
+                ]
+                hostnames = ["ntfy.${var.domain}"]
+                rules     = [{ backendRefs = [{ identifier = "main", port = 80 }] }]
               }
             }
             persistence = {
