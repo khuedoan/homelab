@@ -1,23 +1,15 @@
 namespace:
   create: true
   labels:
-    homelab.khuedoan.com/test-fixture: "true"
     istio.io/dataplane-mode: ambient
 
 global:
   createDefaultServiceAccount: false
-  propagateGlobalMetadataToPods: true
-  labels:
-    homelab.khuedoan.com/test-fixture: "true"
 
 controllers:
   writer:
     type: deployment
     forceRename: test-writer
-    strategy: Recreate
-    replicas: 1
-    pod:
-      automountServiceAccountToken: false
     containers:
       main:
         image:
@@ -45,8 +37,6 @@ controllers:
   probe:
     type: daemonset
     forceRename: test-probe
-    pod:
-      automountServiceAccountToken: false
     containers:
       main:
         image:
@@ -65,9 +55,6 @@ controllers:
   control:
     type: deployment
     forceRename: test-control
-    replicas: 1
-    pod:
-      automountServiceAccountToken: false
     containers:
       main:
         image:
@@ -154,8 +141,6 @@ rawResources:
       metadata:
         annotations:
           argocd.argoproj.io/sync-wave: "-1"
-        labels:
-          homelab.khuedoan.com/test-fixture: "true"
       spec:
         finalizers: [kubernetes]
   untrusted-service-account:
@@ -165,8 +150,6 @@ rawResources:
       kind: ServiceAccount
       metadata:
         namespace: test
-        labels:
-          homelab.khuedoan.com/test-fixture: "true"
       automountServiceAccountToken: false
   deny-egress:
     forceRename: test-deny-egress
@@ -175,8 +158,6 @@ rawResources:
       kind: NetworkPolicy
       metadata:
         namespace: test
-        labels:
-          homelab.khuedoan.com/test-fixture: "true"
       spec:
         podSelector:
           matchLabels:

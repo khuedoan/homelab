@@ -39,7 +39,7 @@ var _ = BeforeSuite(func(ctx SpecContext) {
 	Eventually(func(g Gomega) {
 		namespace, err := lab.Client.CoreV1().Namespaces().Get(ctx, testNamespace, metav1.GetOptions{})
 		g.Expect(err).NotTo(HaveOccurred(), "waiting for Argo CD to deploy apps/test.yaml")
-		g.Expect(namespace.Labels).To(HaveKeyWithValue("homelab.khuedoan.com/test-fixture", "true"))
+		g.Expect(namespace.Labels).To(HaveKeyWithValue("app.kubernetes.io/instance", "test"))
 	}).
 		WithContext(ctx).
 		WithTimeout(5 * time.Minute).
@@ -67,7 +67,7 @@ var _ = BeforeSuite(func(ctx SpecContext) {
 
 	other, err := lab.Client.CoreV1().Namespaces().Get(ctx, otherNamespace, metav1.GetOptions{})
 	Expect(err).NotTo(HaveOccurred())
-	Expect(other.Labels).To(HaveKeyWithValue("homelab.khuedoan.com/test-fixture", "true"))
+	Expect(other.Labels).To(HaveKeyWithValue("app.kubernetes.io/instance", "test"))
 	AddReportEntry("environment", lab.Target.Environment)
 	AddReportEntry("nodes", lab.Target.Names)
 	if len(lab.Target.Names) == 1 {

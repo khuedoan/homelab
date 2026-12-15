@@ -19,8 +19,7 @@ func newPolicyProbe(ctx context.Context, template *corev1.Pod) *corev1.Pod {
 		ObjectMeta: metav1.ObjectMeta{
 			GenerateName: "test-policy-probe-",
 			Labels: map[string]string{
-				"homelab.khuedoan.com/test-fixture": "true",
-				denyLabel:                           "true",
+				denyLabel: "true",
 			},
 		},
 		Spec: corev1.PodSpec{
