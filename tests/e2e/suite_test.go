@@ -36,15 +36,7 @@ var _ = BeforeSuite(func(ctx SpecContext) {
 	By("verifying all expected API members before any workload mutations")
 	cluster.VerifyCluster(ctx, t, lab)
 	By("locking and verifying the permanent test application")
-	Eventually(func(g Gomega) {
-		namespace, err := lab.Client.CoreV1().Namespaces().Get(ctx, testNamespace, metav1.GetOptions{})
-		g.Expect(err).NotTo(HaveOccurred(), "waiting for Argo CD to deploy apps/test.yaml")
-		g.Expect(namespace.Labels).To(HaveKeyWithValue("app.kubernetes.io/instance", "test"))
-	}).
-		WithContext(ctx).
-		WithTimeout(5 * time.Minute).
-		WithPolling(time.Second).
-		Should(Succeed())
+	fixturePod(ctx, "control")
 	lease, err := lab.Client.CoordinationV1().Leases(testNamespace).Create(ctx, &coordinationv1.Lease{
 		ObjectMeta: metav1.ObjectMeta{Name: "e2e-run"},
 		Spec: coordinationv1.LeaseSpec{
@@ -58,7 +50,6 @@ var _ = BeforeSuite(func(ctx SpecContext) {
 	)
 	fixtureLease = lease
 
-	fixturePod(ctx, "control")
 	fixturePod(ctx, "writer")
 	probes := probePods(ctx)
 	for _, pod := range probes {

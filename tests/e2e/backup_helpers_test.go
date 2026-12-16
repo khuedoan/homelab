@@ -147,7 +147,7 @@ func createBackup(ctx context.Context, client crclient.Client) *velerov1.Backup 
 			IncludedNamespaces: []string{testNamespace},
 			IncludedResources:  []string{"persistentvolumeclaims", "persistentvolumes"},
 			LabelSelector: &metav1.LabelSelector{
-				MatchLabels: map[string]string{"homelab.khuedoan.com/test-source": "true"},
+				MatchLabels: map[string]string{componentLabel: "backup-source"},
 			},
 			SnapshotMoveData: ptr.To(true),
 			TTL:              metav1.Duration{Duration: time.Hour},

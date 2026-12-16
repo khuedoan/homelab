@@ -1,15 +1,8 @@
-namespace:
-  create: true
-  labels:
-    istio.io/dataplane-mode: ambient
-
 global:
   createDefaultServiceAccount: false
 
 controllers:
   writer:
-    type: deployment
-    forceRename: test-writer
     containers:
       main:
         image:
@@ -36,7 +29,6 @@ controllers:
             memory: 32Mi
   probe:
     type: daemonset
-    forceRename: test-probe
     containers:
       main:
         image:
@@ -53,8 +45,6 @@ controllers:
             memory: 32Mi
 
   control:
-    type: deployment
-    forceRename: test-control
     containers:
       main:
         image:
@@ -77,14 +67,10 @@ service:
     ports:
       http:
         port: 8080
-        targetPort: 8080
-        protocol: HTTP
 
 route:
   echo:
-    enabled: true
     forceRename: test-echo
-    kind: HTTPRoute
     parentRefs:
       - name: gateway
         namespace: istio-system
@@ -105,25 +91,23 @@ route:
 
 persistence:
   rwo:
-    type: persistentVolumeClaim
     forceRename: test-rwo
     accessMode: ReadWriteOnce
     storageClass: standard-rwo
     size: 1Gi
     labels:
-      homelab.khuedoan.com/test-source: "true"
+      app.kubernetes.io/component: backup-source
     advancedMounts:
       writer:
         main:
           - path: /rwo
   rwx:
-    type: persistentVolumeClaim
     forceRename: test-rwx
     accessMode: ReadWriteMany
     storageClass: standard-rwx
     size: 1Gi
     labels:
-      homelab.khuedoan.com/test-source: "true"
+      app.kubernetes.io/component: backup-source
     advancedMounts:
       writer:
         main:
@@ -152,7 +136,6 @@ rawResources:
         namespace: test
       automountServiceAccountToken: false
   deny-egress:
-    forceRename: test-deny-egress
     manifest:
       apiVersion: networking.k8s.io/v1
       kind: NetworkPolicy
@@ -161,7 +144,7 @@ rawResources:
       spec:
         podSelector:
           matchLabels:
-            homelab.khuedoan.com/deny-egress: "true"
+            app.kubernetes.io/component: egress-probe
         policyTypes:
           - Egress
         egress: []

@@ -19,7 +19,7 @@ func newPolicyProbe(ctx context.Context, template *corev1.Pod) *corev1.Pod {
 		ObjectMeta: metav1.ObjectMeta{
 			GenerateName: "test-policy-probe-",
 			Labels: map[string]string{
-				denyLabel: "true",
+				componentLabel: "egress-probe",
 			},
 		},
 		Spec: corev1.PodSpec{

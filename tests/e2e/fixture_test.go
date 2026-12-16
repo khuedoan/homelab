@@ -17,7 +17,7 @@ import (
 
 const testNamespace = "test"
 const otherNamespace = "test-other"
-const denyLabel = "homelab.khuedoan.com/deny-egress"
+const componentLabel = "app.kubernetes.io/component"
 
 type sourceVolume struct {
 	Class string
@@ -113,7 +113,7 @@ func allowProbe(ctx context.Context, pod *corev1.Pod) {
 	patch, err := json.Marshal(map[string]any{
 		"metadata": map[string]any{
 			"uid":    pod.UID,
-			"labels": map[string]any{denyLabel: nil},
+			"labels": map[string]any{componentLabel: nil},
 		},
 	})
 	Expect(err).NotTo(HaveOccurred())
