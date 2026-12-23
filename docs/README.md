@@ -7,7 +7,7 @@
 [![license](https://img.shields.io/github/license/khuedoan/homelab?style=flat-square&logo=gnu&logoColor=white)](https://www.gnu.org/licenses/gpl-3.0.html)
 [![stars](https://img.shields.io/github/stars/khuedoan/homelab?logo=github&logoColor=white&color=gold&style=flat-square)](https://github.com/khuedoan/homelab)
 
-This project utilizes [Infrastructure as Code](https://en.wikipedia.org/wiki/Infrastructure_as_code) and [GitOps](https://www.weave.works/technologies/gitops) to automate provisioning, operating, and updating self-hosted services in my homelab.
+This project utilizes [Infrastructure as Code](https://en.wikipedia.org/wiki/Infrastructure_as_code) and [GitOps](https://opengitops.dev) to automate provisioning, operating, and updating self-hosted services in my homelab.
 It can be used as a highly customizable framework to build your own homelab.
 
 > **What is a homelab?**
@@ -16,7 +16,7 @@ It can be used as a highly customizable framework to build your own homelab.
 > For more information, please see the [r/homelab introduction](https://www.reddit.com/r/homelab/wiki/introduction) and the
 > [Home Operations Discord community](https://discord.gg/home-operations) (formerly known as [k8s-at-home](https://k8s-at-home.com)).
 
-If you encounter an issue, please create [a bug report](https://github.com/khuedoan/homelab/issues/new?template=bug_report.md)
+If you encounter an issue, please create [a bug report](https://github.com/khuedoan/homelab/issues/new)
 (avoid asking for support about issues specific to this project in other communication channels).
 
 ## Overview
@@ -220,7 +220,7 @@ They can't capture all the project's features, but they are sufficient to get a 
     </tr>
     <tr>
         <td><img width="32" src="https://docs.renovatebot.com/assets/images/logo.png"></td>
-        <td><a href="https://www.whitesourcesoftware.com/free-developer-tools/renovate">Renovate</a></td>
+        <td><a href="https://docs.renovatebot.com">Renovate</a></td>
         <td>Automatically update dependencies</td>
     </tr>
     <tr>
@@ -230,7 +230,7 @@ They can't capture all the project's features, but they are sufficient to get a 
     </tr>
     <tr>
         <td><img width="32" src="https://docs.terragrunt.com/favicon.svg"></td>
-        <td><a href="https://terragrunt.gruntwork.io">Terragrunt</a></td>
+        <td><a href="https://terragrunt.com">Terragrunt</a></td>
         <td>Coordinate OpenTofu modules</td>
     </tr>
     <tr>
@@ -272,7 +272,7 @@ References:
 - [Ephemeral PXE server inspired by Minimal First Machine in the DC](https://speakerdeck.com/amcguign/minimal-first-machine-in-the-dc)
 - [ArgoCD usage and monitoring configuration in locmai/humble](https://github.com/locmai/humble)
 - [README template](https://github.com/othneildrew/Best-README-Template)
-- [Run the same Cloudflare Tunnel across many `cloudflared` processes](https://developers.cloudflare.com/cloudflare-one/tutorials/many-cfd-one-tunnel)
+- [Run the same Cloudflare Tunnel across many `cloudflared` processes](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/configure-tunnels/tunnel-availability)
 - [MAC address environment variable in GRUB config](https://askubuntu.com/questions/1272400/how-do-i-automate-network-installation-of-many-ubuntu-18-04-systems-with-efi-and)
 - [Official k3s systemd service file](https://github.com/k3s-io/k3s/blob/master/k3s.service)
 - [Official Cloudflare Tunnel examples](https://github.com/cloudflare/argo-tunnel-examples)
@@ -281,7 +281,7 @@ References:
 - [Pre-commit config from k8s-at-home/flux-cluster-template](https://github.com/k8s-at-home/flux-cluster-template)
 - [Diátaxis technical documentation framework](https://diataxis.fr)
 - [Official Terratest examples](https://github.com/gruntwork-io/terratest/tree/master/test)
-- [Self-host an automated Jellyfin media streaming stack](https://zerodya.net/self-host-jellyfin-media-streaming-stack)
+- [Self-host an automated Jellyfin media streaming stack](https://zerodya.net/posts/self-host-jellyfin-media-streaming-stack)
 - [App Template Helm chart by bjw-s](https://bjw-s-labs.github.io/helm-charts/docs/app-template)
 - [Various application configurations in onedr0p/home-ops](https://github.com/onedr0p/home-ops)
 

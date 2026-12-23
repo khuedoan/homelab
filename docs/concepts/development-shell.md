@@ -24,7 +24,7 @@ Add the following to your NixOS configuration:
 ### Other distros
 
 1. Install Nix using the [official installer](https://nixos.org/download).
-2. Enable [Flakes](https://nixos.wiki/wiki/Flakes) in `~/.config/nix/nix.conf`:
+2. Enable [Flakes](https://wiki.nixos.org/wiki/Flakes) in `~/.config/nix/nix.conf`:
 
    ```conf
    experimental-features = nix-command flakes

@@ -61,4 +61,4 @@ flowchart LR
 5. cert-manager stores the certificate (typically `tls.crt` and `tls.key`) in the `Secret` specified in the `Gateway` configuration
 6. Now you can access the HTTPS website with a valid certificate
 
-A much more detailed diagram can be found in the official documentation under [certificate lifecycle](https://cert-manager.io/docs/concepts/certificate/#certificate-lifecycle).
+See the [cert-manager diagram](https://cert-manager.io/docs/usage/certificate/#inner-workings-diagram-for-developers) for more detail on certificate issuance.
