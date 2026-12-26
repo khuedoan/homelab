@@ -6,7 +6,7 @@ tolerations:
 containers:
   - name: kube-bench
     image: docker.io/aquasec/kube-bench:v0.16.0
-    command: [kube-bench, run, --benchmark, k3s-cis-1.7, --targets, 'master,node,etcd', --json]
+    command: [kube-bench, run, --benchmark, k3s-cis-1.7, --targets, {{ printf "%q" .Targets }}, --json]
     volumeMounts:
       - {name: k3s, mountPath: /var/lib/rancher/k3s, readOnly: true}
       - {name: kubelet, mountPath: /var/lib/kubelet, readOnly: true}

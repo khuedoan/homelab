@@ -2,6 +2,7 @@ package benchmarks
 
 import (
 	"context"
+	"strings"
 	"testing"
 	"time"
 
@@ -11,7 +12,7 @@ import (
 )
 
 var _ = Describe("Security", Label("security"), func() {
-	It("checks master node and etcd CIS controls on every node", func(ctx SpecContext) {
+	It("checks CIS controls for each K3s role", func(ctx SpecContext) {
 		t := GinkgoTB()
 
 		for _, node := range lab.Target.Names {
@@ -26,7 +27,14 @@ func auditNode(ctx context.Context, t testing.TB, node string) {
 
 	namespace := cluster.Namespace(ctx, t, lab.Client)
 	By("running CIS checks on " + node)
-	spec := cluster.PodSpec(t, "testdata/kube-bench.yaml", map[string]string{"Node": node})
+	expected := []string{"node"}
+	if lab.Target.Hosts[node].Role == "server" {
+		expected = []string{"master", "node", "etcd"}
+	}
+	spec := cluster.PodSpec(t, "testdata/kube-bench.yaml", map[string]string{
+		"Node":    node,
+		"Targets": strings.Join(expected, ","),
+	})
 	logs := cluster.RunJob(ctx, t, lab, namespace, "kube-bench", spec)
 	var report struct {
 		Controls []cisControl
@@ -51,7 +59,7 @@ func auditNode(ctx context.Context, t testing.TB, node string) {
 		Expect(result.Pass+result.Fail).To(BeNumerically(">", 0), "CIS checks must execute rather than only warn")
 		Expect(result.Fail).To(BeZero(), "CIS failures on %s/%s:\n%s", node, result.Target, logs)
 	}
-	Expect(targets).To(ConsistOf([]string{"master", "node", "etcd"}))
+	Expect(targets).To(ConsistOf(expected))
 }
 
 type cisControl struct {
