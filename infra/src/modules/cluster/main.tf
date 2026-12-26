@@ -8,11 +8,11 @@ terraform {
 }
 
 variable "hosts" {
-  type = map(object({ ip = string }))
-}
-
-variable "initializer" {
-  type = string
+  type = map(object({
+    ip   = string
+    role = string
+    init = optional(bool, false)
+  }))
 }
 
 variable "vip" {
@@ -25,10 +25,9 @@ variable "kubeconfig" {
 
 locals {
   config = {
-    hosts       = var.hosts
-    initializer = var.initializer
-    vip         = var.vip
-    kubeconfig  = abspath(var.kubeconfig)
+    hosts      = var.hosts
+    vip        = var.vip
+    kubeconfig = abspath(var.kubeconfig)
   }
 }
 

@@ -13,14 +13,14 @@ import (
 	"k8s.io/apimachinery/pkg/util/validation"
 )
 
-// Cluster identifies the inventory member that initializes the API and its IPv4 VIP.
+// Cluster identifies the Kubernetes API virtual IP.
 type Cluster struct {
-	Initializer string `json:"init_host"`
-	VIP         string `json:"vip"`
+	VIP string `json:"vip"`
 }
 
 // Host records management addresses and identities checked over trusted SSH.
 type Host struct {
+	Role string `json:"role"`
 	MAC  string `json:"mac_address"`
 	IP   string `json:"ip"`
 	IPv6 string `json:"ipv6_address"`
@@ -104,9 +104,6 @@ func loadInventory(root, environment string) (inventory, error) {
 	if err := readJSON(filepath.Join(base, "metal", "hosts.json"), &inv.hosts); err != nil {
 		return inv, err
 	}
-	if _, exists := inv.hosts[inv.cluster.Initializer]; !exists {
-		return inv, fmt.Errorf("%s initializer must exist in inventory", environment)
-	}
 	vip, err := managementAddress(inv.cluster.VIP)
 	if err != nil || !vip.Is4() {
 		return inv, fmt.Errorf("%s requires a unicast IPv4 VIP", environment)
@@ -116,12 +113,21 @@ func loadInventory(root, environment string) (inventory, error) {
 		inv.names = append(inv.names, name)
 	}
 	sort.Strings(inv.names)
+	var servers int
 	for _, name := range inv.names {
 		node, err := inv.normalizeHost(environment, name, vip)
 		if err != nil {
 			return inv, err
 		}
+		if node.Role == "server" {
+			servers++
+		} else if node.Role != "agent" {
+			return inv, fmt.Errorf("%s/%s has invalid K3s role %q", environment, name, node.Role)
+		}
 		inv.hosts[name] = node
+	}
+	if servers%2 == 0 {
+		return inv, fmt.Errorf("%s requires an odd number of servers", environment)
 	}
 	inv.addresses[vip] = true
 

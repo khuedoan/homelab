@@ -6,13 +6,8 @@ dependencies {
   paths = ["../metal"]
 }
 
-locals {
-  cluster = jsondecode(file("${get_terragrunt_dir()}/config.json"))
-}
-
 inputs = {
-  hosts       = jsondecode(file("${get_terragrunt_dir()}/../metal/hosts.json"))
-  initializer = local.cluster.init_host
-  vip         = local.cluster.vip
-  kubeconfig  = "${get_terragrunt_dir()}/../kubeconfig.yaml"
+  hosts      = jsondecode(file("${get_terragrunt_dir()}/../metal/hosts.json"))
+  vip        = jsondecode(file("${get_terragrunt_dir()}/config.json")).vip
+  kubeconfig = "${get_terragrunt_dir()}/../kubeconfig.yaml"
 }

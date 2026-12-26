@@ -28,24 +28,20 @@ type inventoryFixture struct {
 
 func newFixture() inventoryFixture {
 	return inventoryFixture{
-		selected: Cluster{
-			Initializer: "node-a",
-			VIP:         "192.0.2.100",
-		},
-		excluded: Cluster{
-			Initializer: "node-b",
-			VIP:         "192.0.2.200",
-		},
+		selected: Cluster{VIP: "192.0.2.100"},
+		excluded: Cluster{VIP: "192.0.2.200"},
 		hosts: map[string]Host{
 			"node-a": {
-				IP:  "192.0.2.10",
-				MAC: "02:00:00:00:00:10",
+				Role: "server",
+				IP:   "192.0.2.10",
+				MAC:  "02:00:00:00:00:10",
 			},
 		},
 		others: map[string]Host{
 			"node-b": {
-				IP:  "192.0.2.20",
-				MAC: "02:00:00:00:00:20",
+				Role: "server",
+				IP:   "192.0.2.20",
+				MAC:  "02:00:00:00:00:20",
 			},
 		},
 	}
@@ -70,28 +66,33 @@ func TestLoadValidInventory(t *testing.T) {
 	require.Equal(t, Target{
 		Root:        root,
 		Environment: "dev",
-		Cluster: Cluster{
-			Initializer: "node-a",
-			VIP:         "192.0.2.100",
-		},
+		Cluster:     Cluster{VIP: "192.0.2.100"},
 		Hosts: map[string]Host{
 			"node-a": {
-				IP:  "192.0.2.10",
-				MAC: "02:00:00:00:00:10",
+				Role: "server",
+				IP:   "192.0.2.10",
+				MAC:  "02:00:00:00:00:10",
 			},
 		},
 		Names: []string{"node-a"},
 	}, target)
 }
 
-func TestLoadRejectsMissingInitializer(t *testing.T) {
-	f, root := newFixture(), t.TempDir()
-	f.selected.Initializer = "missing"
-	f.write(t, root)
+func TestLoadRejectsInvalidRoles(t *testing.T) {
+	for role, want := range map[string]string{
+		"worker": "invalid K3s role",
+		"server": "odd number of servers",
+	} {
+		t.Run(role, func(t *testing.T) {
+			f, root := newFixture(), t.TempDir()
+			f.hosts["node-c"] = Host{Role: role, IP: "192.0.2.30", MAC: "02:00:00:00:00:30"}
+			f.write(t, root)
 
-	_, err := Load(root, "dev")
+			_, err := Load(root, "dev")
 
-	require.ErrorContains(t, err, "dev initializer must exist in inventory")
+			require.ErrorContains(t, err, want)
+		})
+	}
 }
 
 func TestLoadRejectsInvalidVIP(t *testing.T) {
@@ -179,12 +180,12 @@ func TestLoadRejectsDuplicateHostIdentity(t *testing.T) {
 	}{
 		{
 			name:      "management address",
-			host:      Host{IP: "192.0.2.10", MAC: "02:00:00:00:00:30"},
+			host:      Host{Role: "agent", IP: "192.0.2.10", MAC: "02:00:00:00:00:30"},
 			wantError: "unique management IP",
 		},
 		{
 			name:      "normalized MAC",
-			host:      Host{IP: "192.0.2.30", MAC: "02-00-00-00-00-10"},
+			host:      Host{Role: "agent", IP: "192.0.2.30", MAC: "02-00-00-00-00-10"},
 			wantError: "unique unicast MAC",
 		},
 	} {
@@ -203,6 +204,7 @@ func TestLoadRejectsDuplicateHostIdentity(t *testing.T) {
 func TestLoadRejectsSecondaryAddressMatchingAnotherHost(t *testing.T) {
 	f, root := newFixture(), t.TempDir()
 	f.hosts["node-c"] = Host{
+		Role: "agent",
 		IP:   "192.0.2.30",
 		IPv6: "::ffff:192.0.2.10",
 		MAC:  "02:00:00:00:00:30",
@@ -339,6 +341,7 @@ func TestLoadNormalizesMappedIPv4Inventory(t *testing.T) {
 	f, root := newFixture(), t.TempDir()
 	f.selected.VIP = "::ffff:192.0.2.100"
 	f.hosts["node-a"] = Host{
+		Role: "server",
 		IP:   "192.0.2.10",
 		IPv6: "::ffff:192.0.2.10",
 		MAC:  "02-AB-00-00-00-10",
@@ -346,14 +349,12 @@ func TestLoadNormalizesMappedIPv4Inventory(t *testing.T) {
 	f.write(t, root)
 	target, err := Load(root, "dev")
 	require.NoError(t, err)
-	require.Equal(t, Cluster{
-		Initializer: "node-a",
-		VIP:         "192.0.2.100",
-	}, target.Cluster)
+	require.Equal(t, Cluster{VIP: "192.0.2.100"}, target.Cluster)
 	require.Equal(
 		t,
 		map[string]Host{
 			"node-a": {
+				Role: "server",
 				IP:   "192.0.2.10",
 				IPv6: "192.0.2.10",
 				MAC:  "02:ab:00:00:00:10",
@@ -413,6 +414,7 @@ func TestEnvironmentValidation(t *testing.T) {
 func TestLoadNormalizesIPv6FallbackAndMAC(t *testing.T) {
 	f, root := newFixture(), t.TempDir()
 	f.hosts["node-a"] = Host{
+		Role: "server",
 		IPv6: "2001:0db8:0:0::10",
 		MAC:  "02-AB-00-00-00-10",
 	}
@@ -422,6 +424,7 @@ func TestLoadNormalizesIPv6FallbackAndMAC(t *testing.T) {
 
 	require.NoError(t, err)
 	require.Equal(t, Host{
+		Role: "server",
 		IP:   "2001:db8::10",
 		IPv6: "2001:db8::10",
 		MAC:  "02:ab:00:00:00:10",
@@ -431,8 +434,9 @@ func TestLoadNormalizesIPv6FallbackAndMAC(t *testing.T) {
 func TestLoadSortsHostNames(t *testing.T) {
 	f, root := newFixture(), t.TempDir()
 	f.hosts["aaa"] = Host{
-		IP:  "192.0.2.30",
-		MAC: "02:00:00:00:00:30",
+		Role: "agent",
+		IP:   "192.0.2.30",
+		MAC:  "02:00:00:00:00:30",
 	}
 	f.write(t, root)
 

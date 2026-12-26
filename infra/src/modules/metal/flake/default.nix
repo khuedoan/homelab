@@ -17,15 +17,17 @@
 }
 // nixpkgs.lib.mapAttrs (
   name: hostConfig:
-  assert nixpkgs.lib.assertMsg (builtins.hasAttr cluster.init_host hosts)
-    "Cluster init_host '${cluster.init_host}' is not present in hosts.json";
+  let
+    isServer = hostConfig.role == "server";
+  in
   nixpkgs.lib.nixosSystem {
     system = "x86_64-linux";
     specialArgs = {
       inherit hostConfig;
       network = cluster.network;
       k3s = {
-        clusterInit = name == cluster.init_host;
+        inherit isServer;
+        clusterInit = hostConfig.init or false;
         vip = cluster.vip;
         loadBalancerCIDR = cluster.load_balancer_cidr;
         nodeIPs = nixpkgs.lib.mapAttrsToList (_: host: host.ip) hosts;
@@ -35,12 +37,12 @@
       disko.nixosModules.disko
       ./configuration.nix
       ./profiles/network.nix
-      ./profiles/k3s-server.nix
-      ./profiles/kube-vip.nix
+      ./profiles/k3s.nix
       ./profiles/rook-ceph.nix
       {
         networking.hostName = name;
       }
-    ];
+    ]
+    ++ nixpkgs.lib.optional isServer ./profiles/kube-vip.nix;
   }
 ) hosts

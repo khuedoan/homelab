@@ -13,7 +13,6 @@ Make the following changes, then commit and push.
 ## Configure the node
 
 - Keep one host in `infra/production/metal/hosts.json`.
-- Set it as `init_host` in `infra/production/cluster/config.json`.
 
 ## Remove storage redundancy
 

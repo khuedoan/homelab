@@ -10,21 +10,19 @@ Installation erases the disks.
 >
 > ```json title="infra/production/metal/hosts.json"
 > {
->   "homelab-1": {"ip": "192.168.1.110", "mac_address": "02:00:00:00:00:01", "disk": "/dev/sda"},
->   "homelab-2": {"ip": "192.168.1.111", "mac_address": "02:00:00:00:00:02", "disk": "/dev/sda"},
->   "homelab-3": {"ip": "192.168.1.112", "mac_address": "02:00:00:00:00:03", "disk": "/dev/sda"},
->   "homelab-4": {"ip": "192.168.1.113", "mac_address": "02:00:00:00:00:04", "disk": "/dev/sda"}
+>   "homelab-1": {"role": "server", "init": true, "ip": "192.168.1.110", "mac_address": "02:00:00:00:00:01", "disk": "/dev/sda"},
+>   "homelab-2": {"role": "server", "ip": "192.168.1.111", "mac_address": "02:00:00:00:00:02", "disk": "/dev/sda"},
+>   "homelab-3": {"role": "server", "ip": "192.168.1.112", "mac_address": "02:00:00:00:00:03", "disk": "/dev/sda"},
+>   "homelab-4": {"role": "agent", "ip": "192.168.1.113", "mac_address": "02:00:00:00:00:04", "disk": "/dev/sda"}
 > }
 > ```
 
 ## Configure the cluster
 
 Edit `infra/production/cluster/config.json` with your network settings.
-Set `init_host` to a host in the inventory:
 
 ```json
 {
-  "init_host": "homelab-1",
   "vip": "192.168.1.100",
   "load_balancer_cidr": "192.168.1.224/27",
   "network": {"prefix_length": 24, "gateway": "192.168.1.1"}

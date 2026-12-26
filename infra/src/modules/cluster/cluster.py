@@ -7,7 +7,6 @@ import tempfile
 import time
 from collections.abc import Iterator
 from concurrent.futures import ThreadPoolExecutor
-from functools import partial
 from pathlib import Path
 
 import yaml
@@ -50,10 +49,10 @@ def read_file(host: str, path: str) -> str:
     return value
 
 
-def join(token: str, host: str) -> None:
+def join(host: str, token_path: Path, token: str) -> None:
     for command, data in [
-        ("install -d -m 0700 /var/lib/rancher/k3s/server", None),
-        ("install -m 0600 /dev/stdin /var/lib/rancher/k3s/server/token", token),
+        (f"install -d -m 0700 {token_path.parent}", None),
+        (f"install -m 0600 /dev/stdin {token_path}", token),
         ("systemctl --no-block start k3s", None),
     ]:
         subprocess.run(
@@ -85,18 +84,36 @@ def export_config(config: dict, destination: str) -> None:
         temporary.replace(path)
 
 
+def enrollment_plan(inventory: dict) -> tuple[str, dict[Path, tuple[str, ...]]]:
+    hosts = inventory.values()
+    (primary,) = (host for host in hosts if host["init"])
+    servers = tuple(host for host in hosts if host["role"] == "server")
+    agents = tuple(host for host in hosts if host["role"] == "agent")
+    if primary not in servers or len(servers) % 2 == 0 or len(servers) + len(agents) != len(hosts):
+        raise ValueError("Invalid K3s server or agent inventory")
+
+    directory = Path("/var/lib/rancher/k3s/server")
+    return primary["ip"], {
+        directory / "token": tuple(host["ip"] for host in servers if not host["init"]),
+        directory / "agent-token": tuple(host["ip"] for host in agents),
+    }
+
+
 def enroll(config: dict) -> None:
-    initializer = config["hosts"][config["initializer"]]["ip"]
-    token = read_file(initializer, "/var/lib/rancher/k3s/server/token").strip()
-
-    joiners = (
-        host["ip"]
-        for name, host in config["hosts"].items()
-        if name != config["initializer"]
-    )
-
+    initializer, groups = enrollment_plan(config["hosts"])
+    tokens = {
+        path: read_file(initializer, str(path)).strip()
+        for path, joiners in groups.items()
+        if joiners
+    }
     with ThreadPoolExecutor() as pool:
-        tuple(pool.map(partial(join, token), joiners))
+        jobs = [
+            pool.submit(join, ip, path, token)
+            for path, token in tokens.items()
+            for ip in groups[path]
+        ]
+        for job in jobs:
+            job.result()
 
     kubeconfig = yaml.safe_load(read_file(initializer, "/etc/rancher/k3s/k3s.yaml"))
     export_config(with_api_server(kubeconfig, config["vip"]), config["kubeconfig"])

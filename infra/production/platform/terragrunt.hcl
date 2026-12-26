@@ -14,10 +14,15 @@ dependency "backup" {
   config_path = "../backup"
 }
 
+locals {
+  cluster = jsondecode(file("${get_terragrunt_dir()}/../cluster/config.json"))
+  hosts   = jsondecode(file("${get_terragrunt_dir()}/../metal/hosts.json"))
+}
+
 inputs = {
   kubeconfig         = dependency.cluster.outputs.kubeconfig_path
-  load_balancer_cidr = jsondecode(file("${get_terragrunt_dir()}/../cluster/config.json")).load_balancer_cidr
-  control_plane_ips  = [for host in jsondecode(file("${get_terragrunt_dir()}/../metal/hosts.json")) : host.ip]
+  load_balancer_cidr = local.cluster.load_balancer_cidr
+  control_plane_ips  = [for host in local.hosts : host.ip if host.role == "server"]
   domain             = "khuedoan.com"
   backup             = dependency.backup.outputs.backup
 }
