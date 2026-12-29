@@ -1,0 +1,27 @@
+opnsense_uri        = "https://opnsense.example.com"
+opnsense_api_key    = "REPLACE_WITH_API_KEY"
+opnsense_api_secret = "REPLACE_WITH_API_SECRET"
+quad9_server        = "9.9.9.9"
+dnsbl_types         = ["hgz002", "oisd0", "sb"]
+dnsbl_description   = "Terraform managed HaGeZi Multi NORMAL, OISD, and StevenBlack"
+kea_static_reservations = {
+  DoorBell = {
+    ip_address  = "192.168.1.20"
+    mac_address = "14:ea:63:39:15:8d"
+    hostname    = "DoorBell"
+    description = "DoorBell"
+  }
+  sprinkler = {
+    ip_address  = "192.168.1.63"
+    mac_address = "b8:27:eb:a6:23:ed"
+    hostname    = "sprinkler"
+    description = "sprinkler"
+  }
+  homeass = {
+    ip_address  = "192.168.1.33"
+    mac_address = "6c:2b:59:e9:fe:a7"
+    hostname    = "homeass"
+    description = "Home Assistant"
+  }
+}
+kea_global_valid_lifetime = 86400
