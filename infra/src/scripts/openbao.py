@@ -5,6 +5,48 @@ from contextlib import contextmanager
 
 import hvac
 
+# The API VIP can move between servers during bootstrap.
+TRANSIENT_API_ERRORS = (
+    b"no route to host",
+    b"connection refused",
+    b"connection reset by peer",
+    b"i/o timeout",
+    b"context deadline exceeded",
+)
+
+
+def parse_root_token(result: subprocess.CompletedProcess[bytes]) -> str | None:
+    if result.returncode:
+        if any(error in result.stderr for error in TRANSIENT_API_ERRORS):
+            return None
+        raise RuntimeError(result.stderr.decode(errors="replace").strip())
+
+    if not result.stdout:
+        return None
+    return base64.b64decode(result.stdout).decode()
+
+
+def wait_for_root_token(kubectl):
+    command = kubectl + [
+        "get",
+        "secret/openbao-unseal",
+        "--ignore-not-found",
+        "--request-timeout=10s",
+        "-o",
+        "jsonpath={.data.vault-root}",
+    ]
+
+    deadline = time.monotonic() + 30 * 60
+    while time.monotonic() < deadline:
+        result = subprocess.run(command, capture_output=True)
+        token = parse_root_token(result)
+
+        if token is not None:
+            return token
+        time.sleep(5)
+
+    raise TimeoutError("Timed out waiting for the OpenBao root token")
+
 
 @contextmanager
 def openbao(kubeconfig):
@@ -12,22 +54,7 @@ def openbao(kubeconfig):
     # so we need to bootstrap OpenBao with port-forwarding to avoid a chicken-and-egg problem.
     kubectl = ["kubectl", "--kubeconfig", kubeconfig, "--namespace", "openbao"]
 
-    for condition in ("create", "jsonpath={.data.vault-root}"):
-        subprocess.run(
-            kubectl
-            + [
-                "wait",
-                f"--for={condition}",
-                "secret/openbao-unseal",
-                "--timeout=30m",
-            ],
-            check=True,
-            stdout=subprocess.DEVNULL,
-        )
-
-    token = subprocess.check_output(
-        kubectl + ["get", "secret/openbao-unseal", "-o", "jsonpath={.data.vault-root}"]
-    )
+    token = wait_for_root_token(kubectl)
 
     process = subprocess.Popen(
         kubectl + ["port-forward", "--address=127.0.0.1", "service/openbao", ":8200"],
@@ -38,7 +65,7 @@ def openbao(kubeconfig):
         address = process.stdout.readline().split()[2]
         client = hvac.Client(
             url=f"http://{address}",
-            token=base64.b64decode(token).decode(),
+            token=token,
             timeout=10,
         )
 
