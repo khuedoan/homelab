@@ -35,10 +35,10 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-61d5202c.js";
+            window.path_to_searchindex_js = "../searchindex-d2ce6fb5.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-6532597d.js"></script>
+        <script src="../toc-81c708d7.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -192,7 +192,6 @@ make sure you are <strong>ABSOLUTELY CERTAIN</strong> this is what you want.</p>
 <h2 id="configure-the-node"><a class="header" href="#configure-the-node">Configure the node</a></h2>
 <ul>
 <li>Keep one host in <code>infra/production/metal/hosts.json</code>.</li>
-<li>Set it as <code>init_host</code> in <code>infra/production/cluster/config.json</code>.</li>
 </ul>
 <h2 id="remove-storage-redundancy"><a class="header" href="#remove-storage-redundancy">Remove storage redundancy</a></h2>
 <p>Set <code>ceph_replica_count</code> to <code>1</code> in the <code>inputs</code> block of <code>infra/production/platform/terragrunt.hcl</code>:</p>

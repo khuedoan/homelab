@@ -35,10 +35,10 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-61d5202c.js";
+            window.path_to_searchindex_js = "../searchindex-d2ce6fb5.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-6532597d.js"></script>
+        <script src="../toc-81c708d7.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -189,10 +189,10 @@
 </blockquote>
 <p>Add its details to the inventory:</p>
 <pre><code class="language-diff title=&quot;infra/production/metal/hosts.json&quot;"> {
-  "homelab-1": {"ip": "192.168.1.110", "mac_address": "02:00:00:00:00:01", "disk": "/dev/sda"},
-  "homelab-2": {"ip": "192.168.1.111", "mac_address": "02:00:00:00:00:02", "disk": "/dev/sda"},
-  "homelab-3": {"ip": "192.168.1.112", "mac_address": "02:00:00:00:00:03", "disk": "/dev/sda"},
-+ "homelab-4": {"ip": "192.168.1.113", "mac_address": "02:00:00:00:00:04", "disk": "/dev/sda"}
+  "homelab-1": {"role": "server", "init": true, "ip": "192.168.1.110", "mac_address": "02:00:00:00:00:01", "disk": "/dev/sda"},
+  "homelab-2": {"role": "server", "ip": "192.168.1.111", "mac_address": "02:00:00:00:00:02", "disk": "/dev/sda"},
+  "homelab-3": {"role": "server", "ip": "192.168.1.112", "mac_address": "02:00:00:00:00:03", "disk": "/dev/sda"},
++ "homelab-4": {"role": "agent", "ip": "192.168.1.113", "mac_address": "02:00:00:00:00:04", "disk": "/dev/sda"}
  }
 </code></pre>
 <p>Install the OS and join the cluster:</p>
@@ -222,10 +222,10 @@ just deploy
 </code></pre>
 <p>Remove it from the inventory:</p>
 <pre><code class="language-diff title=&quot;infra/production/metal/hosts.json&quot;"> {
-  "homelab-1": {"ip": "192.168.1.110", "mac_address": "02:00:00:00:00:01", "disk": "/dev/sda"},
-  "homelab-2": {"ip": "192.168.1.111", "mac_address": "02:00:00:00:00:02", "disk": "/dev/sda"},
-  "homelab-3": {"ip": "192.168.1.112", "mac_address": "02:00:00:00:00:03", "disk": "/dev/sda"},
-- "homelab-4": {"ip": "192.168.1.113", "mac_address": "02:00:00:00:00:04", "disk": "/dev/sda"}
+  "homelab-1": {"role": "server", "init": true, "ip": "192.168.1.110", "mac_address": "02:00:00:00:00:01", "disk": "/dev/sda"},
+  "homelab-2": {"role": "server", "ip": "192.168.1.111", "mac_address": "02:00:00:00:00:02", "disk": "/dev/sda"},
+  "homelab-3": {"role": "server", "ip": "192.168.1.112", "mac_address": "02:00:00:00:00:03", "disk": "/dev/sda"},
+- "homelab-4": {"role": "agent", "ip": "192.168.1.113", "mac_address": "02:00:00:00:00:04", "disk": "/dev/sda"}
  }
 </code></pre>
 <p>Reapply the environment with <code>cd infra/production &amp;&amp; just deploy</code>.

@@ -36,10 +36,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-61d5202c.js";
+            window.path_to_searchindex_js = "searchindex-d2ce6fb5.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-6532597d.js"></script>
+        <script src="toc-81c708d7.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -184,7 +184,7 @@
 <a href="https://homelab.khuedoan.com"><img src="https://img.shields.io/website?label=document&amp;logo=gitbook&amp;logoColor=white&amp;style=flat-square&amp;url=https%3A%2F%2Fhomelab.khuedoan.com" alt="document"></a>
 <a href="https://www.gnu.org/licenses/gpl-3.0.html"><img src="https://img.shields.io/github/license/khuedoan/homelab?style=flat-square&amp;logo=gnu&amp;logoColor=white" alt="license"></a>
 <a href="https://github.com/khuedoan/homelab"><img src="https://img.shields.io/github/stars/khuedoan/homelab?logo=github&amp;logoColor=white&amp;color=gold&amp;style=flat-square" alt="stars"></a></p>
-<p>This project utilizes <a href="https://en.wikipedia.org/wiki/Infrastructure_as_code">Infrastructure as Code</a> and <a href="https://www.weave.works/technologies/gitops">GitOps</a> to automate provisioning, operating, and updating self-hosted services in my homelab.
+<p>This project utilizes <a href="https://en.wikipedia.org/wiki/Infrastructure_as_code">Infrastructure as Code</a> and <a href="https://opengitops.dev">GitOps</a> to automate provisioning, operating, and updating self-hosted services in my homelab.
 It can be used as a highly customizable framework to build your own homelab.</p>
 <blockquote>
 <p><strong>What is a homelab?</strong></p>
@@ -192,7 +192,7 @@ It can be used as a highly customizable framework to build your own homelab.</p>
 For more information, please see the <a href="https://www.reddit.com/r/homelab/wiki/introduction">r/homelab introduction</a> and the
 <a href="https://discord.gg/home-operations">Home Operations Discord community</a> (formerly known as <a href="https://k8s-at-home.com">k8s-at-home</a>).</p>
 </blockquote>
-<p>If you encounter an issue, please create <a href="https://github.com/khuedoan/homelab/issues/new?template=bug_report.md">a bug report</a>
+<p>If you encounter an issue, please create <a href="https://github.com/khuedoan/homelab/issues/new">a bug report</a>
 (avoid asking for support about issues specific to this project in other communication channels).</p>
 <h2 id="overview"><a class="header" href="#overview">Overview</a></h2>
 <p>Project status: <strong>BETA</strong></p>
@@ -425,7 +425,7 @@ They can’t capture all the project’s features, but they are sufficient to ge
     
 <tr>
         <td><img width="32" src="https://docs.renovatebot.com/assets/images/logo.png"></td>
-        <td><a href="https://www.whitesourcesoftware.com/free-developer-tools/renovate">Renovate</a></td>
+        <td><a href="https://docs.renovatebot.com">Renovate</a></td>
         <td>Automatically update dependencies</td>
     </tr>
 
@@ -439,7 +439,7 @@ They can’t capture all the project’s features, but they are sufficient to ge
     
 <tr>
         <td><img width="32" src="https://docs.terragrunt.com/favicon.svg"></td>
-        <td><a href="https://terragrunt.gruntwork.io">Terragrunt</a></td>
+        <td><a href="https://terragrunt.com">Terragrunt</a></td>
         <td>Coordinate OpenTofu modules</td>
     </tr>
 
@@ -477,7 +477,7 @@ They can’t capture all the project’s features, but they are sufficient to ge
 <li><a href="https://speakerdeck.com/amcguign/minimal-first-machine-in-the-dc">Ephemeral PXE server inspired by Minimal First Machine in the DC</a></li>
 <li><a href="https://github.com/locmai/humble">ArgoCD usage and monitoring configuration in locmai/humble</a></li>
 <li><a href="https://github.com/othneildrew/Best-README-Template">README template</a></li>
-<li><a href="https://developers.cloudflare.com/cloudflare-one/tutorials/many-cfd-one-tunnel">Run the same Cloudflare Tunnel across many <code>cloudflared</code> processes</a></li>
+<li><a href="https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/configure-tunnels/tunnel-availability">Run the same Cloudflare Tunnel across many <code>cloudflared</code> processes</a></li>
 <li><a href="https://askubuntu.com/questions/1272400/how-do-i-automate-network-installation-of-many-ubuntu-18-04-systems-with-efi-and">MAC address environment variable in GRUB config</a></li>
 <li><a href="https://github.com/k3s-io/k3s/blob/master/k3s.service">Official k3s systemd service file</a></li>
 <li><a href="https://github.com/cloudflare/argo-tunnel-examples">Official Cloudflare Tunnel examples</a></li>
@@ -486,7 +486,7 @@ They can’t capture all the project’s features, but they are sufficient to ge
 <li><a href="https://github.com/k8s-at-home/flux-cluster-template">Pre-commit config from k8s-at-home/flux-cluster-template</a></li>
 <li><a href="https://diataxis.fr">Diátaxis technical documentation framework</a></li>
 <li><a href="https://github.com/gruntwork-io/terratest/tree/master/test">Official Terratest examples</a></li>
-<li><a href="https://zerodya.net/self-host-jellyfin-media-streaming-stack">Self-host an automated Jellyfin media streaming stack</a></li>
+<li><a href="https://zerodya.net/posts/self-host-jellyfin-media-streaming-stack">Self-host an automated Jellyfin media streaming stack</a></li>
 <li><a href="https://bjw-s-labs.github.io/helm-charts/docs/app-template">App Template Helm chart by bjw-s</a></li>
 <li><a href="https://github.com/onedr0p/home-ops">Various application configurations in onedr0p/home-ops</a></li>
 </ul>
@@ -650,18 +650,16 @@ Installation erases the disks.</p>
 <p class="blockquote-tag-title"><svg viewbox="0 0 16 16" width="18" height="18"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>Note</p>
 <p><strong>Example</strong></p>
 <pre><code class="language-json title=&quot;infra/production/metal/hosts.json&quot;">{
-  "homelab-1": {"ip": "192.168.1.110", "mac_address": "02:00:00:00:00:01", "disk": "/dev/sda"},
-  "homelab-2": {"ip": "192.168.1.111", "mac_address": "02:00:00:00:00:02", "disk": "/dev/sda"},
-  "homelab-3": {"ip": "192.168.1.112", "mac_address": "02:00:00:00:00:03", "disk": "/dev/sda"},
-  "homelab-4": {"ip": "192.168.1.113", "mac_address": "02:00:00:00:00:04", "disk": "/dev/sda"}
+  "homelab-1": {"role": "server", "init": true, "ip": "192.168.1.110", "mac_address": "02:00:00:00:00:01", "disk": "/dev/sda"},
+  "homelab-2": {"role": "server", "ip": "192.168.1.111", "mac_address": "02:00:00:00:00:02", "disk": "/dev/sda"},
+  "homelab-3": {"role": "server", "ip": "192.168.1.112", "mac_address": "02:00:00:00:00:03", "disk": "/dev/sda"},
+  "homelab-4": {"role": "agent", "ip": "192.168.1.113", "mac_address": "02:00:00:00:00:04", "disk": "/dev/sda"}
 }
 </code></pre>
 </blockquote>
 <h2 id="configure-the-cluster"><a class="header" href="#configure-the-cluster">Configure the cluster</a></h2>
-<p>Edit <code>infra/production/cluster/config.json</code> with your network settings.
-Set <code>init_host</code> to a host in the inventory:</p>
+<p>Edit <code>infra/production/cluster/config.json</code> with your network settings.</p>
 <pre><code class="language-json">{
-  "init_host": "homelab-1",
   "vip": "192.168.1.100",
   "load_balancer_cidr": "192.168.1.224/27",
   "network": {"prefix_length": 24, "gateway": "192.168.1.1"}
@@ -832,6 +830,21 @@ Keep the configuration private.</p>
 <p><a href="https://headscale.net">Headscale</a> is a self-hosted implementation of the
 Tailscale control server that does not require a third-party account. To set it
 up, take a look at the changes proposed by <a href="https://github.com/khuedoan/homelab/pull/190">this PR</a>.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="subscribe-to-alerts"><a class="header" href="#subscribe-to-alerts">Subscribe to alerts</a></h1>
+<p>Go to your ntfy domain and subscribe to the <code>alerts</code> topic.</p>
+<ul>
+<li>Username: (leave empty)</li>
+<li>Password: get it from the command below</li>
+</ul>
+<pre><code class="language-sh">cd infra/production
+kubectl -n monitoring-system \
+    get secret ntfy-auth \
+    -o jsonpath='{.data.token}' \
+    | base64 -d
+</code></pre>
+<p>There’s a dead man’s switch that fires an alert
+if there’s no heartbeat from Alertmanager for 15 minutes.</p>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="user-onboarding"><a class="header" href="#user-onboarding">User onboarding</a></h1>
 <h2 id="for-user"><a class="header" href="#for-user">For user</a></h2>
@@ -1032,7 +1045,7 @@ spec:
 <li>cert-manager stores the certificate (typically <code>tls.crt</code> and <code>tls.key</code>) in the <code>Secret</code> specified in the <code>Gateway</code> configuration</li>
 <li>Now you can access the HTTPS website with a valid certificate</li>
 </ol>
-<p>A much more detailed diagram can be found in the official documentation under <a href="https://cert-manager.io/docs/concepts/certificate/#certificate-lifecycle">certificate lifecycle</a>.</p>
+<p>See the <a href="https://cert-manager.io/docs/usage/certificate/#inner-workings-diagram-for-developers">cert-manager diagram</a> for more detail on certificate issuance.</p>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="development-shell"><a class="header" href="#development-shell">Development shell</a></h1>
 <p>The development shell makes it easy to get all of the tools and credentials.</p>
@@ -1056,7 +1069,7 @@ spec:
 <p>Install Nix using the <a href="https://nixos.org/download">official installer</a>.</p>
 </li>
 <li>
-<p>Enable <a href="https://nixos.wiki/wiki/Flakes">Flakes</a> in <code>~/.config/nix/nix.conf</code>:</p>
+<p>Enable <a href="https://wiki.nixos.org/wiki/Flakes">Flakes</a> in <code>~/.config/nix/nix.conf</code>:</p>
 <pre><code class="language-conf">experimental-features = nix-command flakes
 </code></pre>
 </li>
@@ -1164,10 +1177,10 @@ git remote set-url --add --push origin git@github.com:khuedoan/homelab
 </blockquote>
 <p>Add its details to the inventory:</p>
 <pre><code class="language-diff title=&quot;infra/production/metal/hosts.json&quot;"> {
-  "homelab-1": {"ip": "192.168.1.110", "mac_address": "02:00:00:00:00:01", "disk": "/dev/sda"},
-  "homelab-2": {"ip": "192.168.1.111", "mac_address": "02:00:00:00:00:02", "disk": "/dev/sda"},
-  "homelab-3": {"ip": "192.168.1.112", "mac_address": "02:00:00:00:00:03", "disk": "/dev/sda"},
-+ "homelab-4": {"ip": "192.168.1.113", "mac_address": "02:00:00:00:00:04", "disk": "/dev/sda"}
+  "homelab-1": {"role": "server", "init": true, "ip": "192.168.1.110", "mac_address": "02:00:00:00:00:01", "disk": "/dev/sda"},
+  "homelab-2": {"role": "server", "ip": "192.168.1.111", "mac_address": "02:00:00:00:00:02", "disk": "/dev/sda"},
+  "homelab-3": {"role": "server", "ip": "192.168.1.112", "mac_address": "02:00:00:00:00:03", "disk": "/dev/sda"},
++ "homelab-4": {"role": "agent", "ip": "192.168.1.113", "mac_address": "02:00:00:00:00:04", "disk": "/dev/sda"}
  }
 </code></pre>
 <p>Install the OS and join the cluster:</p>
@@ -1197,10 +1210,10 @@ just deploy
 </code></pre>
 <p>Remove it from the inventory:</p>
 <pre><code class="language-diff title=&quot;infra/production/metal/hosts.json&quot;"> {
-  "homelab-1": {"ip": "192.168.1.110", "mac_address": "02:00:00:00:00:01", "disk": "/dev/sda"},
-  "homelab-2": {"ip": "192.168.1.111", "mac_address": "02:00:00:00:00:02", "disk": "/dev/sda"},
-  "homelab-3": {"ip": "192.168.1.112", "mac_address": "02:00:00:00:00:03", "disk": "/dev/sda"},
-- "homelab-4": {"ip": "192.168.1.113", "mac_address": "02:00:00:00:00:04", "disk": "/dev/sda"}
+  "homelab-1": {"role": "server", "init": true, "ip": "192.168.1.110", "mac_address": "02:00:00:00:00:01", "disk": "/dev/sda"},
+  "homelab-2": {"role": "server", "ip": "192.168.1.111", "mac_address": "02:00:00:00:00:02", "disk": "/dev/sda"},
+  "homelab-3": {"role": "server", "ip": "192.168.1.112", "mac_address": "02:00:00:00:00:03", "disk": "/dev/sda"},
+- "homelab-4": {"role": "agent", "ip": "192.168.1.113", "mac_address": "02:00:00:00:00:04", "disk": "/dev/sda"}
  }
 </code></pre>
 <p>Reapply the environment with <code>cd infra/production &amp;&amp; just deploy</code>.
@@ -1219,7 +1232,6 @@ make sure you are <strong>ABSOLUTELY CERTAIN</strong> this is what you want.</p>
 <h2 id="configure-the-node"><a class="header" href="#configure-the-node">Configure the node</a></h2>
 <ul>
 <li>Keep one host in <code>infra/production/metal/hosts.json</code>.</li>
-<li>Set it as <code>init_host</code> in <code>infra/production/cluster/config.json</code>.</li>
 </ul>
 <h2 id="remove-storage-redundancy"><a class="header" href="#remove-storage-redundancy">Remove storage redundancy</a></h2>
 <p>Set <code>ceph_replica_count</code> to <code>1</code> in the <code>inputs</code> block of <code>infra/production/platform/terragrunt.hcl</code>:</p>
@@ -2065,7 +2077,7 @@ everything up” experience</li>
 <h1 id="contributing-1"><a class="header" href="#contributing-1">Contributing</a></h1>
 <h2 id="how-to-contribute"><a class="header" href="#how-to-contribute">How to contribute</a></h2>
 <h3 id="bug-report"><a class="header" href="#bug-report">Bug report</a></h3>
-<p>You can <a href="https://github.com/khuedoan/homelab/issues/new/choose">create a new GitHub issue</a> with the bug report template.</p>
+<p>You can <a href="https://github.com/khuedoan/homelab/issues/new">create a new GitHub issue</a> to report a bug.</p>
 <h3 id="submitting-patches"><a class="header" href="#submitting-patches">Submitting patches</a></h3>
 <p>Because you may have a lot of changes in your fork, you can’t create a pull request directly from your <code>master</code> branch.
 Instead, create a branch from the upstream repository and commit your changes there:</p>
