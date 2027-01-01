@@ -47,7 +47,7 @@ resource "kubernetes_manifest" "monitoring_system" {
                 receivers = [{
                   name = "ntfy"
                   webhook_configs = [{
-                    url = "http://ntfy.monitoring-system/alerts?template=alertmanager"
+                    url        = "http://ntfy.monitoring-system/alerts?template=alertmanager&click=${urlencode("https://grafana.${var.domain}/alerting/groups?alertmanager=Alertmanager")}"
                     max_alerts = 1
                     http_config = {
                       authorization = { credentials_file = "/etc/alertmanager/secrets/ntfy-auth/token" }
