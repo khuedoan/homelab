@@ -9,6 +9,7 @@
 - [Deployment](getting-started/deployment.md)
 - [Post-installation](getting-started/post-installation.md)
 - [VPN setup](getting-started/vpn-setup.md)
+- [Subscribe to alerts](getting-started/subscribe-to-alerts.md)
 - [User onboarding](getting-started/user-onboarding.md)
 
 # Concepts
