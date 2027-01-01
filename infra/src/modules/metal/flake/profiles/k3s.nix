@@ -42,9 +42,17 @@
     ) ([ "10.42.0.0/16" ] ++ k3s.nodeIPs);
   };
 
-  systemd.services.k3s.unitConfig = lib.mkIf (!k3s.clusterInit) {
-    ConditionPathExists = config.services.k3s.tokenFile;
-    RequiresMountsFor = "/var/lib/rancher/k3s";
+  systemd.services.k3s = {
+    unitConfig = lib.mkIf (!k3s.clusterInit) {
+      ConditionPathExists = config.services.k3s.tokenFile;
+      RequiresMountsFor = "/var/lib/rancher/k3s";
+    };
+    # Prioritize etcd because heavy Ceph I/O can cause API server outages.
+    # TODO buy separate disks for Ceph data.
+    serviceConfig = lib.mkIf k3s.isServer {
+      IOSchedulingClass = "best-effort";
+      IOSchedulingPriority = 0;
+    };
   };
 
   services.k3s = {

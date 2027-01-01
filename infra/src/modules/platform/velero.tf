@@ -69,6 +69,9 @@ resource "kubernetes_manifest" "velero" {
                 schedule = "0 * * * *"
                 template = {
                   snapshotMoveData = true
+                  uploaderConfig = {
+                    parallelFilesUpload = 1
+                  }
                   excludedNamespaces = [
                     "argocd",
                     "grafana",
