@@ -48,6 +48,7 @@ resource "kubernetes_manifest" "monitoring_system" {
                   name = "ntfy"
                   webhook_configs = [{
                     url = "http://ntfy.monitoring-system/alerts?template=alertmanager"
+                    max_alerts = 1
                     http_config = {
                       authorization = { credentials_file = "/etc/alertmanager/secrets/ntfy-auth/token" }
                     }
@@ -70,7 +71,7 @@ resource "kubernetes_manifest" "monitoring_system" {
                   }]
                 }]
                 route = {
-                  group_by        = ["namespace"]
+                  group_by        = ["namespace", "alertname", "instance"]
                   group_interval  = "5m"
                   group_wait      = "30s"
                   receiver        = "ntfy"
