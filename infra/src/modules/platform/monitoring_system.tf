@@ -108,9 +108,12 @@ resource "kubernetes_manifest" "monitoring_system" {
             kubeControllerManager = { enabled = false }
             kubeScheduler         = { enabled = false }
             kubeProxy             = { enabled = false }
-            kubeEtcd              = { endpoints = var.control_plane_ips }
-            kubeApiServer         = { serviceMonitor = local.control_plane_service_monitors.apiserver }
-            kubelet               = { serviceMonitor = local.control_plane_service_monitors.kubelet }
+            kubeEtcd = {
+              service        = { enabled = false }
+              serviceMonitor = { enabled = false }
+            }
+            kubeApiServer = { serviceMonitor = local.control_plane_service_monitors.apiserver }
+            kubelet       = { serviceMonitor = local.control_plane_service_monitors.kubelet }
             prometheus = {
               additionalPodMonitors = [{
                 name              = "ztunnel"
@@ -129,6 +132,11 @@ resource "kubernetes_manifest" "monitoring_system" {
                 endpoints         = [{ port = "http-monitoring" }]
               }]
               prometheusSpec = {
+                # Argo CD excludes static Endpoints.
+                additionalScrapeConfigs = [{
+                  job_name       = "kube-etcd"
+                  static_configs = [{ targets = formatlist("%s:2381", var.control_plane_ips) }]
+                }]
                 ruleSelectorNilUsesHelmValues           = false
                 serviceMonitorSelectorNilUsesHelmValues = false
                 resources = {
