@@ -7,9 +7,7 @@ locals {
         "apiserver_(request_body_size_bytes|response_sizes|watch_events_sizes)_.+",
         "apiserver_watch_(list_duration_seconds|cache_read_wait_seconds)_.+",
       ]
-      controller_manager = ["(apiserver|etcd|kubelet|container|scheduler)_.+"]
-      scheduler          = ["(apiserver|etcd|kubelet|container|workqueue)_.+"]
-      kubelet            = ["(apiserver|etcd|scheduler|workqueue|container)_.+"]
+      kubelet = ["(apiserver|etcd|scheduler|workqueue|container)_.+"]
       } : component => {
       metricRelabelings = [{
         action       = "drop"
@@ -106,19 +104,13 @@ resource "kubernetes_manifest" "monitoring_system" {
             }
             kube-state-metrics       = { resources = { requests = { cpu = "10m", memory = "32Mi" } } }
             prometheus-node-exporter = { resources = { requests = { cpu = "10m", memory = "32Mi" } } }
-            kubeEtcd                 = { endpoints = var.control_plane_ips }
-            kubeApiServer            = { serviceMonitor = local.control_plane_service_monitors.apiserver }
-            kubeControllerManager = {
-              endpoints      = var.control_plane_ips
-              serviceMonitor = local.control_plane_service_monitors.controller_manager
-            }
-            kubeScheduler = {
-              endpoints      = var.control_plane_ips
-              serviceMonitor = local.control_plane_service_monitors.scheduler
-            }
-            kubelet = {
-              serviceMonitor = local.control_plane_service_monitors.kubelet
-            }
+            # K3s embeds these components instead of running standalone pods.
+            kubeControllerManager = { enabled = false }
+            kubeScheduler         = { enabled = false }
+            kubeProxy             = { enabled = false }
+            kubeEtcd              = { endpoints = var.control_plane_ips }
+            kubeApiServer         = { serviceMonitor = local.control_plane_service_monitors.apiserver }
+            kubelet               = { serviceMonitor = local.control_plane_service_monitors.kubelet }
             prometheus = {
               additionalPodMonitors = [{
                 name              = "ztunnel"
