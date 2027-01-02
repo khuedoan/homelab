@@ -33,6 +33,9 @@ resource "kubernetes_manifest" "apps" {
               values      = <<-YAML
                 global:
                   domain: ${jsonencode(var.domain)}
+
+                defaultPodOptions:
+                  hostUsers: false
               YAML
             }
             }, {
