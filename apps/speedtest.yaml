@@ -5,6 +5,7 @@ controllers:
         image:
           repository: docker.io/openspeedtest/latest
           tag: v2.0.6
+        command: [nginx, -g, "daemon off;"]
         resources:
           requests:
             cpu: 10m
@@ -36,3 +37,12 @@ route:
         backendRefs:
           - identifier: main
             port: 3000
+persistence:
+  tmp:
+    type: emptyDir
+    globalMounts:
+      - path: /tmp
+  nginx-cache:
+    type: emptyDir
+    globalMounts:
+      - path: /var/cache/nginx

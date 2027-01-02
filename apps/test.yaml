@@ -90,6 +90,12 @@ route:
             port: 8080
 
 persistence:
+  www:
+    type: emptyDir
+    advancedMounts:
+      writer:
+        main:
+          - path: /www
   rwo:
     forceRename: test-rwo
     accessMode: ReadWriteOnce

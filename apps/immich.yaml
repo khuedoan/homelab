@@ -122,6 +122,24 @@ route:
           - identifier: server
             port: 2283
 persistence:
+  database-config:
+    type: emptyDir
+    advancedMounts:
+      database:
+        main:
+          - path: /etc/postgresql
+  database-run:
+    type: emptyDir
+    advancedMounts:
+      database:
+        main:
+          - path: /run/postgresql
+  valkey-data:
+    type: emptyDir
+    advancedMounts:
+      valkey:
+        main:
+          - path: /data
   library:
     accessMode: ReadWriteOnce
     size: 20Gi
