@@ -49,6 +49,7 @@ resource "kubernetes_manifest" "apps" {
                     defaultContainerOptions:
                       securityContext:
                         allowPrivilegeEscalation: false
+                        readOnlyRootFilesystem: true
                         capabilities:
                           drop:
                             - ALL
