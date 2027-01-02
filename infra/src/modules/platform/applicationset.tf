@@ -34,8 +34,26 @@ resource "kubernetes_manifest" "apps" {
                 global:
                   domain: ${jsonencode(var.domain)}
 
+                defaultPodOptionsStrategy: merge
                 defaultPodOptions:
                   hostUsers: false
+                  securityContext:
+                    seccompProfile:
+                      type: RuntimeDefault
+
+                {{- with dig "controllers" dict . }}
+                controllers:
+                {{- range keys . | sortAlpha }}
+                  {{ . | quote }}:
+                    defaultContainerOptionsStrategy: merge
+                    defaultContainerOptions:
+                      securityContext:
+                        allowPrivilegeEscalation: false
+                        capabilities:
+                          drop:
+                            - ALL
+                {{- end }}
+                {{- end }}
               YAML
             }
             }, {
