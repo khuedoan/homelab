@@ -30,10 +30,10 @@ resource "kubernetes_manifest" "apps" {
             helm = {
               releaseName = "{{ .path.filename | trimSuffix \".yaml\" }}"
               valueFiles  = ["$values/apps/{{ .path.filename }}"]
-              parameters = [{
-                name  = "global.domain"
-                value = var.domain
-              }]
+              values      = <<-YAML
+                global:
+                  domain: ${jsonencode(var.domain)}
+              YAML
             }
             }, {
             repoURL        = var.repository.url
