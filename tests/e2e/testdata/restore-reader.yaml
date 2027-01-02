@@ -1,4 +1,8 @@
 automountServiceAccountToken: false
+hostUsers: false
+securityContext:
+  seccompProfile:
+    type: RuntimeDefault
 nodeSelector:
   kubernetes.io/hostname: {{ printf "%q" .Node }}
 restartPolicy: Never
@@ -6,6 +10,11 @@ containers:
   - name: main
     image: docker.io/library/busybox:1.37.0
     command: [cat, /data/value]
+    securityContext:
+      allowPrivilegeEscalation: false
+      readOnlyRootFilesystem: true
+      capabilities:
+        drop: [ALL]
     resources:
       requests: {cpu: 1m, memory: 8Mi}
       limits: {memory: 32Mi}

@@ -23,16 +23,19 @@ func newPolicyProbe(ctx context.Context, template *corev1.Pod) *corev1.Pod {
 			},
 		},
 		Spec: corev1.PodSpec{
+			HostUsers:                    template.Spec.HostUsers,
+			SecurityContext:              template.Spec.SecurityContext,
 			NodeName:                     template.Spec.NodeName,
 			ServiceAccountName:           template.Spec.ServiceAccountName,
 			AutomountServiceAccountToken: ptr.To(false),
 			RestartPolicy:                corev1.RestartPolicyNever,
 			Containers: []corev1.Container{
 				{
-					Name:      "main",
-					Image:     template.Spec.Containers[0].Image,
-					Command:   []string{"sleep", "300"},
-					Resources: template.Spec.Containers[0].Resources,
+					Name:            "main",
+					Image:           template.Spec.Containers[0].Image,
+					Command:         []string{"sleep", "300"},
+					Resources:       template.Spec.Containers[0].Resources,
+					SecurityContext: template.Spec.Containers[0].SecurityContext,
 				},
 			},
 		},
