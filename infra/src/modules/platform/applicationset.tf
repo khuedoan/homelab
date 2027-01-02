@@ -74,7 +74,10 @@ resource "kubernetes_manifest" "apps" {
               selfHeal = true
             }
             managedNamespaceMetadata = {
-              labels = { "istio.io/dataplane-mode" = "ambient" }
+              labels = {
+                "istio.io/dataplane-mode"            = "ambient"
+                "pod-security.kubernetes.io/enforce" = "restricted"
+              }
             }
           })
         }
