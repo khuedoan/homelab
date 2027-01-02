@@ -1,5 +1,9 @@
 controllers:
   main:
+    pod:
+      securityContext:
+        runAsUser: 101
+        runAsGroup: 101
     containers:
       main:
         resources:
@@ -38,3 +42,12 @@ route:
         backendRefs:
           - identifier: main
             port: 80
+persistence:
+  nginx-run:
+    type: emptyDir
+    globalMounts:
+      - path: /run
+  nginx-cache:
+    type: emptyDir
+    globalMounts:
+      - path: /var/cache/nginx

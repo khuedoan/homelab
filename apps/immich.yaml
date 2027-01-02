@@ -34,6 +34,11 @@ controllers:
             type: HTTP
             path: /api/server/ping
   database:
+    pod:
+      securityContext:
+        runAsUser: 999
+        runAsGroup: 999
+        fsGroup: 999
     containers:
       main:
         image:
@@ -62,6 +67,10 @@ controllers:
             enabled: true
             command: [pg_isready, -U, immich, -d, immich]
   valkey:
+    pod:
+      securityContext:
+        runAsUser: 999
+        runAsGroup: 999
     containers:
       main:
         image:

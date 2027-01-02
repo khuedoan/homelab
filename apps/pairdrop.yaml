@@ -1,7 +1,13 @@
 controllers:
   main:
+    pod:
+      securityContext:
+        runAsUser: 911
+        runAsGroup: 1001
     containers:
       main:
+        workingDir: /app/pairdrop
+        command: [node, server/index.js]
         resources:
           requests:
             cpu: 10m

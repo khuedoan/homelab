@@ -31,6 +31,10 @@ controllers:
             enabled: true
             command: [tuwunel, --health-check]
   client:
+    pod:
+      securityContext:
+        runAsUser: 101
+        runAsGroup: 101
     containers:
       main:
         image:
@@ -77,6 +81,18 @@ route:
           - identifier: client
             port: 80
 persistence:
+  nginx-run:
+    type: emptyDir
+    advancedMounts:
+      client:
+        main:
+          - path: /run
+  nginx-cache:
+    type: emptyDir
+    advancedMounts:
+      client:
+        main:
+          - path: /var/cache/nginx
   data:
     accessMode: ReadWriteOnce
     size: 5Gi
